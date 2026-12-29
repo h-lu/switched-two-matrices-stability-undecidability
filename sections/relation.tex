@@ -1,0 +1,370 @@
+\section{A compact relation with no prescribed start}\label{sec:relation}
+Theorem~\ref{thm:rank} restricts zero sets under a joint growth
+bound and rank-one changes. For the converse constructions of
+Theorem~\ref{thm:regions} we first encode an arbitrary effectively
+closed set in a relation. We will impose the rank restrictions when
+we construct the matrices.
+A path in a relation $R$ is a sequence of vertices with $a_j R a_{j+1}$
+at every step. A cycle of length $l>0$ is a path of $l$ edges with
+$a_l=a_0$, allowing repetitions. The first vertex is unrestricted.
+This last feature is essential. In a stability test the initial vector
+can encode an arbitrary intermediate configuration.
+
+\subsection{One closed set suffices}
+For fixed $p\ge1$ let $K_e$ be the effectively closed set with
+index $e\in\N$ in the numbering of Section~\ref{sec:regions}.
+Access to the printed boxes alone would not suffice to construct a
+finite relation description or a rational affine family.
+On a stream repeating one box covering only part of $I^p$, a terminating
+procedure sees only a finite prefix. The same prefix can be followed by
+a box covering $I^p$. Both streams are computable, yet their complements
+differ, so one output cannot realize both.
+
+To treat all indices with one relation, define
+\begin{equation}\label{eq:slab}
+ \begin{aligned}
+ a_e&=2^{-e-1},\qquad b_e=3\cdot2^{-e-2},\\
+ F_e(s)&=(a_e+(b_e-a_e)s_1,s_2,\ldots,s_p),\\
+ K_*&=(\{0\}\times I^{p-1})\ \cup\ \bigcup_{e\ge0} F_e(K_e).
+ \end{aligned}
+\end{equation}
+The closed slabs $F_e(I^p)$ are disjoint and accumulate only on the
+included face. Enumerate the open gaps between them, including
+the gap above $b_0$ relative to $I^p$. In parallel, dovetail the
+simulations of all programs. For each $e$, map its printed open boxes
+by the affine extension of $F_e$ and intersect them with
+an open rational neighborhood of its slab missing all other slabs and
+the face. This covers also the excluded endpoints of the slab.
+Hence $K_*$ is effectively closed and $F_e^{-1}(K_*)\cap I^p=K_e$.
+
+The usual halting problem suffices for the lower bounds. Finite
+programs and their inputs can be effectively listed and simulated by
+one interpreter. Halting is c.e., and a decider would lead to a
+program which, on its own index, halts exactly when the decider for
+that program on that index predicts nonhalting. Every c.e.\ predicate
+reduces to halting by its defining program. Given any such program
+and input, write a program that simulates this computation and
+prints a single box containing $I^p$ upon halting. Otherwise it prints
+nothing. Its index $e$ is computable from the finite description
+without running the simulation. For $p=1$ we then have
+\begin{equation}\label{eq:dyad}
+ s_e=(a_e+b_e)/2\in(0,1),\qquad
+ s_e\notin K_* \quad\Longleftrightarrow\quad
+ \text{the program halts on the input}.
+\end{equation}
+Each $s_e$ is dyadic. Thus the real-variable classification and the
+decision reduction can use the same fixed set.
+
+\subsection{The comparison program}
+We shall encode membership by existence of a path. We give the
+construction for any effectively closed $K\subset I^p$ and later
+use $K_*$. Write $\rho\in I^p$ for a parameter stored at each vertex
+and required to be unchanged along edges.
+
+\begin{proposition}\label{prop:graph}
+Given $p$ and the index of a program enumerating $I^p\setminus K$,
+one can effectively construct a relation defined by a finite union of
+closed rational polyhedra in a product of two unit cubes. There is an
+infinite path with parameter $\rho$ if and only if $\rho\in K$.
+\end{proposition}
+
+We prove the proposition in this subsection and the next two.
+The problem of arbitrary starts is related to Turing machine
+immortality \cite{Hooper}. We use recursive tests of shorter runs,
+motivated by \cite[slide~12]{KO}, and an affine encoding of stacks
+related to \cite[\S2]{Kari}. We give the transition rules and the
+argument for real registers explicitly.
+
+To keep comparisons away from the boundary, put
+$z=(\One+\rho)/3$ and $K'=(\One+K)/3$ coordinatewise. The latter is
+effectively closed in $I^p$ by mapping boxes and adding the open
+exterior of $[1/3,2/3]^p$. We incorporate the given program into
+a machine that starts on a blank tape and enumerates the tuples
+\begin{equation}\label{eq:boxes}
+ \begin{gathered}
+ L\ge1,\quad h=2^{-L},\quad a_i,b_i\in h\Z,\quad
+ 0\le a_i<a_i+h<b_i,\quad b_i+h\le1,\\
+ \prod_{i=1}^p[a_i,b_i+h]\ \cap\ K'=\varnothing .
+ \end{gathered}
+\end{equation}
+For each candidate tuple, the program searches for a finite cover of
+the closed box by
+enumerated open boxes, dovetailing all searches. Subdivision at the
+finitely many rational endpoints, with endpoints tested separately,
+decides each finite cover question. Compactness gives completeness.
+The program continues to take steps even if nothing is printed.
+For any $z\in[1/3,2/3]^p\setminus K'$ a sufficiently fine grid in
+an open neighborhood disjoint from $K'$ gives a tuple with
+$z\in\prod_i(a_i+h,b_i)$.
+
+In addition to its tape the program uses real registers $x_i,y_i\in I$.
+For an emitted tuple the program writes each $a_i$ in $L$ binary
+fractional digits, including trailing zeros. It uses these digits
+in \emph{least significant first} order in $L$ successive updates
+$x_i\mapsto(x_i+b)/2$, one digit $b$ per update. The $y_i$ are updated in the same manner
+with the digits of $b_i$. A register with incoming value $u$ then
+equals its target plus $hu$. Thus regardless of incoming values,
+\[
+ x_i\in[a_i,a_i+h],\qquad y_i\in[b_i,b_i+h].
+\]
+Allow the next instruction only if some $i$ satisfies $z_i\le x_i$
+or $z_i\ge y_i$. These are closed linear guards with the same
+continuation. The enumeration and the operations on the tape are
+independent of the registers except for the possibility of blockage. If $z\in K'$, the test always passes. If $z\notin K'$,
+a tuple as in \eqref{eq:boxes} with $z\in\prod_i(a_i+h,b_i)$
+gives a test which always fails.
+Thus in the latter case there is a finite bound $T$ on the number
+of basic forward steps possible from the blank tape, uniform over
+the initial comparison registers. We need no algorithm to obtain $T$
+from a real $\rho$.
+
+\subsection{Registers and transition rules}
+The bound $T$ applies only to initialized computations. To enforce
+it on paths starting anywhere, we interleave computations with
+shorter initialized ones, and undo their effects exactly.
+
+For each of finitely many stacks encode the top symbol $a$ by
+membership of a real register in $I_a=[a/B,(a+1)/B]$. Choose an
+integer base $B$ large enough to assign distinct digits from
+$0,\ldots,B-1$ with at least one unused digit between successive
+assigned digits on each stack. A push is $P_a(u)=(a+u)/B$, and a
+pop on $I_a$ gives $Bu-a$. The intervals are disjoint, including
+their endpoints. A register may have an unreadable top or an arbitrary
+tail. No transition requiring a particular symbol can use an
+unreadable top.
+
+Take a single-tape implementation of the enumeration with initial
+state $q_0$ and finite control $q$. The additional updates and
+comparisons need only finitely many instruction types since $p$
+is fixed and the loop counters can be kept on the tape.
+Two work stacks
+simulate a tape. Their tops are the nearest left cell and the current
+cell, respectively. Reading and removing a cell at the bottom marker
+$\#$ yields a blank and leaves the marker. For a right move remove
+the current cell and push the written symbol on the left stack. For
+a left move remove the current cell, push the written symbol on the
+right stack, then remove the nearest left cell and push it on the
+right. A stationary move rewrites the current cell. The affine
+updates of the comparison registers and the guarded test are finite
+additional instructions. All possible reads, including the marker
+cases and the guards, give finitely many affine branches on closed
+polyhedra. The graph of a composition with finitely many such tests is
+of this form by substitution on each branch.
+
+A separate history stack records at each basic step its whole branch,
+including the control states and the symbols read. Within the branch,
+each prescribed update is injective, since the old top is known for
+any pop and a binary update of a comparison register is injective.
+Thus after the history digit is read and removed, reversing that
+branch recovers the exact previous values. Initialization pushes
+fresh markers on the work stacks and the history stack and starts
+in $q_0$. In particular it leaves all $x_i,y_i$ as they were.
+A child can start halfway through a batch of binary updates.
+
+Two length stacks indexed by $i=0,1$ use the symbols $1,\#$, with
+the same digit assignments. The symbol $1$ denotes a counter unit.
+The remaining stack records return labels $(i,q,\pm)$. Assign the
+positive labels separated digits below $B/2-1$ and their negative
+partners the reflected digits $B-1-a$. All these independent
+registers, the finite control, and $\rho$ lie in a fixed cube.
+
+For $j=1-i$, the complete list of transitions is given in
+Table~\ref{tab:machine}. Each new state of finite control, including
+the stage of the computation, has its own rational code. Unmentioned
+registers and $\rho$ are preserved. Reversal means interchange of the
+two arguments of the entire guarded graph, with the indicated new
+control labels. A \emph{call} pushes a return label and a
+\emph{return} pops one.
+
+\begin{table}[tb]
+\caption{The two passes of a test on stack $i$, with $j=1-i$.}
+\label{tab:machine}
+\centering
+\begin{tabular}{@{}clp{.65\linewidth}@{}}
+\toprule
+ & Transition & Guard and operation\\
+\midrule
+1 & $E_i\to L_{i,q_0}$ & Pop $1$ from $i$, push $\#$ on $j$, initialize.\\
+2 & $L_{i,q}\to D_{i,q}$ & Require $\#$ on $i$.\\
+3 & $L_{i,q}\to P_{i,q'}$ & Pop $1$ from $i$, push $1$ on $j$, execute one basic step $q\to q'$ including history.\\
+4 & $P_{i,q}\to E_j$ & Require $1$ on $j$, push $(i,q,+)$.\\
+5 & $X_j\to L_{i,q}$ & Require $1$ on $j$, pop $(i,q,+)$.\\
+6 & $D_{i,q}\to E_j$ & Require $1$ on $j$, push $(i,q,-)$.\\
+7 & $X_j\to\bar P_{i,q}$ & Require $1$ on $j$, pop $(i,q,-)$.\\
+8 & $\bar P_{i,q'}\to D_{i,q}$ & Reverse row 3.\\
+9 & $D_{i,q_0}\to X_i$ & Reverse row 1.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:passes} shows how row 2 separates the passes. A test
+of the accumulated length on $j$ occurs after each forward step and
+before each reverse step. Row~2 requires only the marker. In particular
+the program may be unable to take another step when the length has
+just been exhausted.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Stealth,
+  state/.style={draw,rounded corners=2pt,minimum height=7mm,minimum width=11mm},
+  edge/.style={->,semithick},child/.style={edge,dashed}]
+\node[state] (E) at (0,0) {$E_i$};
+\node[state] (L) at (4,0) {$L_i$};
+\node[state] (P) at (9.5,0) {$P_i$};
+\node[state] (X) at (0,-2.25) {$X_i$};
+\node[state] (D) at (4,-2.25) {$D_i$};
+\node[state] (B) at (9.5,-2.25) {$\bar P_i$};
+\draw[edge] (E)-- node[above,font=\small]{initialize} (L);
+\draw[edge] (L)-- node[above,font=\small]{one step, $r\mapsto r+1$} (P);
+\draw[child] (P.north) to[out=115,in=65] node[above,font=\small]{test $r+1$ on $j$} (L.north);
+\draw[edge] (L)-- node[right,font=\small]{marker on $i$} (D);
+\draw[child] (D.south) to[out=-65,in=-115] node[below,font=\small]{test $r+1$ on $j$} (B.south);
+\draw[edge] (B)-- node[below,font=\small]{undo, $r+1\mapsto r$} (D);
+\draw[edge] (D)-- node[below,font=\small]{restore} (X);
+\end{tikzpicture}
+\caption{Dashed arrows include the entire child call and return.}
+\label{fig:passes}
+\end{figure}
+
+In the diagram $r$ counts the transferred units before a step.
+The figure suppresses the program state, which is restored by each
+completed child call. For example, a body on $1^3\#$ transfers
+two units. Its successive child lengths are $1,2$ in the forward
+pass and $2,1$ in the reverse pass. Only $q_0$ is used at
+initialization and restoration.
+
+The graph has an exact reversal symmetry. Reverse a path, interchange
+$E,X$, interchange $L,D$ and $P,\bar P$, and replace the return
+register $u$ by $1-u$. This is again a path, since
+$1-P_a(u)=P_{B-1-a}(1-u)$ and rows 1 and 3 have their full reverse
+rows. No other real register changes under this symmetry.
+
+\subsection{Excluding paths begun in the middle}
+Starting at $E_i$ with depth zero, add one on each call and
+subtract one on each return. A \emph{completed body} is a
+finite path from that entry to the first $X_i$ at depth zero,
+with depth nonnegative throughout. Only calls and returns switch
+the stack index. Hence between a call and the return that first
+restores its preceding depth lies a completed child body.
+No internal return is unmatched. We first analyze these finite paths, then prove
+that matching is unavoidable on a bi-infinite path outside $K$.
+
+\begin{lemma}\label{lem:body}
+Every completed body starts with a prefix $1^n\#$ on $i$, $n\ge1$,
+and restores all registers exactly. Apart from nested bodies it
+performs $n-1$ genuine forward steps from initialization and their
+inverses. For $\rho\in K$ a body exists for every such prefix and
+all other incoming registers. For $\rho\notin K$ completion requires
+$n\le T+1$.
+\end{lemma}
+
+\begin{proof}
+Induct on the length of a completed body. Each shorter completed
+child restores all registers, so its return must read the pushed
+label. After deleting the child and cancelling this push and pop,
+row 1 has reserved one unit on $i$, row 3 transfers one unit per
+step, and row 2 is possible only at the marker. Thus the initial
+prefix is $1^n\#$ and there were $n-1$ forward steps, each from
+the initialized computation resumed after its children. The fresh
+marker on $j$ is now covered by $n-1$ units. Row 8 removes one at
+a time and row 9 requires the marker exposed. The history branches
+are therefore reversed exactly, restoring even the comparison
+registers. Reversal of row 1 removes the fresh markers and restores
+the reserved unit. This gives the bound when $\rho\notin K$.
+
+If $\rho\in K$, use induction on $n$. At $n=1$ rows 1, 2 and 9
+suffice. Otherwise take $n-1$ genuine steps, crossing at the marker,
+then undo them. At the $r$th forward step and just before its inverse
+the child starts on $1^r\#$ with $1\le r<n$. The induction hypothesis
+applies regardless of the values of the interrupted registers.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:graph}]
+For $\rho\in K$, Lemma~\ref{lem:body} gives paths of unbounded length.
+The finite union of closed graphs is compact, so taking a diagonal
+limit on finite initial segments gives an infinite path.
+
+Suppose $\rho\notin K$. We first bound the time from any entry
+to completion or blockage. For a prescribed prefix $1^n\#$ with
+$n\le T+1$, induction on $n$ gives a uniform bound. There are at
+most $n-1$ forward and $n-1$ reverse steps. Every child starts on a
+shorter prefix above the new marker, and a completed child restores
+everything by Lemma~\ref{lem:body}. When a completed child exits, the only possible return is the one
+specified by the label just pushed, since the intervals of distinct
+digits are disjoint. For instance
+$b_n=5+2n(4+\max_{1\le r<n} b_r)$ bounds the body length, with
+empty maximum zero. For an arbitrary incoming register, including
+an infinite string of units, at most $T$ forward steps can be
+completed. Indeed after every returning child the initialized
+computation has resumed unchanged. More precisely, before a first
+putative step $T+1$ the $r$th forward step starts a child with a
+prefix of length $r\le T$ above the fresh marker. By the preceding
+induction that child either blocks in bounded time or finishes and
+restores the interrupted computation. Thus step $T+1$ cannot occur.
+After a crossing there are at most $T$ reversals, again with child
+lengths at most $T$. This gives a uniform bound from all entries,
+also when $T=0$.
+
+An infinite forward path would give a bi-infinite one by taking a
+diagonal limit of translates on larger and larger centered windows.
+On that path every call is matched by a return within bounded
+distance. The reversal symmetry gives the same assertion backwards
+from every return. These are the ordinary matches of parentheses,
+since all internal pairs are nested and the first return to the old
+depth is unique. Their lengths are bounded, so each pair lies in
+a maximal pair.
+
+Contract each maximal pair, including its body, to a single step.
+The walk is still bi-infinite, and no $E$ or $X$ remains, since an
+entry follows a call and an exit precedes a return. Positive calls
+have become $P_{i,q}\to L_{i,q}$ and negative calls
+$D_{i,q}\to\bar P_{i,q}$. Each preserves the registers and requires
+$1^r\#$ on $j$ for $1\le r\le T+1$. Now $i$ stays fixed. There is
+at most one crossing from $L$ to $D$. An infinite forward tail in
+$L,P$ adds a unit to the same tested prefix at each step, contradicting
+the bound $T+1$. A tail in $D,\bar P$ removes a unit after each test,
+which is impossible from the first finite tested length. This excludes
+both possibilities.
+\end{proof}
+
+\subsection{Bounded polynomial edges}
+We record two conversions for the differential equations. First
+take a direct product with a point on the unit circle, updated by
+\begin{equation}\label{eq:nocycle}
+ (u,v)\longmapsto \tfrac15(3u-4v,4u+3v).
+\end{equation}
+Every path lifts, and there are no cycles. Indeed a cycle would make
+$(3+4\ii)/5$ a root of unity. Its sum with its inverse would then
+be a rational algebraic integer, whereas $6/5$ is not an integer.
+Equivalently the sums of the $j$th powers and their inverses are
+monic integral polynomials of degree $j\ge1$ in $6/5$ by the
+two-term recurrence, and none can equal $2$.
+
+Second, write the defining conditions as polynomial equalities with
+bounded witnesses. A weak inequality $P\ge0$ on a box of unit
+coordinate bounds is $P=Lw^2$ with $\abs w\le1$, for an integer
+$L\ge1$ exceeding the sum of absolute coefficients. For a union
+use selectors $\epsilon_i^2=\epsilon_i$, $\sum_i\epsilon_i=1$,
+multiplying each branch equation by its selector. Every monomial
+product can be computed by successive quadratic equations with
+auxiliary values in $[-1,1]$. The original bounds on coordinates are
+included. Store the witnesses for an incoming edge at its destination
+and ignore the source's witnesses in that edge test. For each
+coordinate $x$ of the resulting vertex include a companion $y$ and
+$x^2+y^2=1$ at both ends. Every path and cycle lifts by choosing
+the incoming witnesses, using arbitrary bounded values at a free
+initial vertex. Projection gives the reverse implication.
+
+We have thus obtained a fixed list of rational polynomial equations
+\begin{equation}\label{eq:F}
+ F(a,b)=0,\qquad a,b\in\R^k ,
+\end{equation}
+whose real solutions lie in $[-1,1]^{2k}$. We discard identically
+zero components. We may take the equations quadratic or of lower degree. In each vertex $p$ designated
+coordinates $\rho_i$ lie in $I$ on edges, with
+$\rho_i(a)=\rho_i(b)$. These coordinates can be ordered first.
+For the relation of Proposition~\ref{prop:graph} with
+\eqref{eq:nocycle}, infinite paths of parameter $\rho$ exist exactly
+on $K$ and there are no cycles. We shall also use \eqref{eq:F} for
+general bounded polynomial relations with the same parameter
+convention, in which case cycles are allowed.

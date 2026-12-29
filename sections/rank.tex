@@ -1,0 +1,121 @@
+\section{Rank-one changes at an optimal transition}\label{sec:rank}
+The equality case of a contraction estimate can persist when a matrix
+is changed. We prove Theorem~\ref{thm:rank} using a scalar endpoint
+objective, which avoids any smoothness assumption on the norm in
+\eqref{eq:extremal}.
+
+Let $\cK$ be a nonempty compact convex set of real $n\times n$
+matrices, $x_0\in\R^n$, $q\in\R^{1\times n}$ and $T>0$. We consider
+\begin{equation}\label{eq:objective}
+ \max\{q\Phi_A(T)x_0:A\colon[0,T]\to\cK\text{ measurable}\}.
+\end{equation} The proof of
+Lemma~\ref{lem:closure}, using the primitive of $A$ itself, gives a
+maximizer. A rank-one perturbation $bc\tp$ contributes a product
+$(pb)(c\tp x)$ to the first variation, with $x$ the state and $p$
+the adjoint row. This factorization occurs, for example, in the
+three-dimensional analysis of Chitour, Gaye and Mason
+\cite[\S5.2, Eq.~(17)]{CGM}. To change a maximizer by a finite
+amount we apply the first variation twice, at successive optima.
+We need no isolation of the zeros of either factor.
+
+\begin{lemma}\label{lem:replace}
+Suppose $A$ attains \eqref{eq:objective}. Let $D(t)$ be measurable
+and suppose that
+almost everywhere
+\begin{equation}\label{eq:relative}
+ \rank D(t)\le1,\qquad A(t)+D(t)\in\cK,\qquad
+ A(t)-\delta D(t)\in\cK\quad\text{for some }\delta>0
+\end{equation}
+where $\delta$ may depend on $t$. Then $A+D$ is also a maximizer
+for the same $x_0,q,T$.
+\end{lemma}
+
+\begin{proof}
+Write $x(t)=\Phi_A(t)x_0$ and $p(t)=q\Phi_A(T,t)$. At almost every
+time we have
+\begin{equation}\label{eq:mp}
+ p(t)(B-A(t))x(t)\le0\qquad (B\in\cK).
+\end{equation}
+Indeed on a measurable subset $S$ replace $A$ by
+$(1-\theta)A+\theta B$, where $0\le\theta\le1$. Variation of
+constants gives the change of objective as
+\[
+ \theta\int_S p(t)(B-A(t))x(t)\,dt + O(\theta^2).
+\]
+The remainder follows by one further substitution, since both
+transition families are bounded on $[0,T]$. Optimality for every $S$
+gives the inequality for each fixed $B$. Taking a countable dense set
+and then its closure gives \eqref{eq:mp} simultaneously. By the two
+directions in \eqref{eq:relative}, $pDx=0$ almost everywhere.
+
+Let $E=\{t:p(t)D(t)=0\}$, where the equality is of rows. For
+$A_1=A+\One_E D$ the row $p$ still solves $\dot p=-pA_1$ with
+$p(T)=q$. Thus $q\Phi_{A_1}(T)x_0=p(0)x_0$ and $A_1$ is optimal.
+Its state $x_1$ may differ from $x$. On the complement of $E$ we
+still have $A_1=A$. Applying \eqref{eq:mp} to $A_1$ gives
+$pDx_1=0$ there. Since $pD\ne0$ and $\rank D\le1$, the row $pD$
+spans the row space of $D$. Hence $Dx_1=0$ there. The state $x_1$
+therefore solves the equation for $A+D$ as well, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Take a simultaneous invariant flag with irreducible diagonal
+factors for the vertex union. Every $A_j(s)$ is a convex combination
+of its vertex values, hence has the same block structure. Rank at most
+one passes to the diagonal blocks. At a relative interior point $s$
+with $\lambda(s)=\Lambda$, some block has exponent $\Lambda$ for the
+fixed list at $s$, by Proposition~\ref{prop:periodic}. The exponent
+of the union on this block is also $\Lambda$ by inclusion in the
+convex hull and the same proposition.
+
+On that block subtract $\Lambda\Id$ from each generator. Use
+\eqref{eq:extremal} for the shifted union and take $\cK$ to be its
+convex hull. Every transition is contractive in $N$. On each
+$[0,T]$ some hull law for the shifted list at $s$ has norm one by
+Lemma~\ref{lem:contact}. Choose a unit initial vector $x_0$ attaining
+this norm and a norm-one supporting row $q$ at the endpoint.
+Then $q\Phi(T)x_0=1$ is maximal over $\cK$.
+
+Fix $s'\in P$ and write the law using measurable simplex weights
+$a_j(t)$. Change one summand at a time from parameter $s$ to
+parameter $s'$, keeping the weights. The change on the block is
+the restriction to that diagonal block of
+\[
+ D_j(t)=a_j(t)(A_j(s')-A_j(s)).
+\]
+Since $s$ is relatively interior, $s-\delta(s'-s)\in P$ for a
+sufficiently small $\delta>0$. Thus \eqref{eq:relative} holds at
+each substitution, including after earlier summands have changed.
+By Lemma~\ref{lem:replace} the objective is still one for a law on
+the shifted list at $s'$. This holds at every $T$, hence the shifted
+block exponent there is zero. No fixed list can have exponent larger
+than the union's, so $\lambda(s')=\Lambda$.
+
+If $\Lambda\le0$, the exponent of the vertex union of any face
+containing a zero is at least zero by convexification and at most
+$\Lambda$ by inclusion. Apply the result on the smallest face
+containing the point. The point lies in its relative interior, so
+that entire face has exponent zero.
+
+Conversely, for each nonempty face $F$ in the prescribed union
+choose an affine form $l_F\ge0$ on $P$ vanishing exactly on $F$.
+One may sum the slacks of the defining inequalities tight throughout
+$F$, using $l_P=0$. Indeed at a relative interior point of $F$ all
+other inequalities are strict. The intersection of the tight
+equalities with $P$ is therefore a face with that same point in
+its relative interior, hence equals $F$. Rational inequalities suffice
+for rational $P$. Take the scalar generators $-l_F(s)$. Their
+exponent is $-\min_F l_F(s)$, attained by a constant law, and the
+absolute value never increases. For the empty union take the single
+generator $-1$.
+\end{proof}
+
+For a cube with $\Lambda\le0$ the face conclusion even holds when
+the rank condition is imposed only on changes of a single coordinate.
+From a zero in the relative interior of a face, vary each free
+coordinate in turn. The union exponent for each of these segments
+is at most zero and the starting coordinate is interior. This proves
+the assertion on the whole face. In particular, if a rank-one line
+has an interior zero and exhibits UES at another interior point,
+then $\Lambda>0$, even if each fixed parameter gives bounded
+transitions.

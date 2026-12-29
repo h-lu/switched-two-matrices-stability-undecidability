@@ -1,0 +1,195 @@
+\section{Two generators and the parameter entries}\label{sec:pairs}
+In Theorem~\ref{thm:scalar} every nonzero motion with zero output
+has a constant parameter $\rho$. We now require $\rho=s$.
+For the Euclidean metric we add a coupling and its negative
+transpose. To vary a single entry we use copies of the same
+normalized motion at different scales.
+
+For either construction the listed matrices are the endpoints
+$v=0,1/2$. We use the following consequences of
+Theorem~\ref{thm:scalar} as criteria for the construction. For each
+fixed $s$ and each $v(\cdot)$ we require that nonzero lossless
+motions exist precisely when \eqref{eq:scalar} has a nonzero
+solution with $\rho=s$. We also require that for this input the
+space of lossless initial vectors have dimension at most one.
+
+\subsection{A common Euclidean norm}
+Use $K(v)$ of \eqref{eq:Ktensor} and the fixed output array $C$
+of \eqref{eq:scalar} in \eqref{eq:damping}, with $D=0$. Append to
+the output array the rows
+\begin{equation}\label{eq:ranktwo}
+ v(d_i-s_i d_0),\qquad 1\le i\le p ,
+\end{equation}
+including the corresponding negative transpose above. On a nonzero
+solution of \eqref{eq:scalar} these rows read
+$v h_T\Delta^2(\rho_i-s_i)$. The multiplier is nonzero almost
+everywhere by Theorem~\ref{thm:scalar}. Hence the two criteria hold.
+Only the second vertex varies, and the change in the output array
+is an outer product with the one row $d_0$. The change in the full
+matrix is skew of rank at most two. All matrices have symmetric
+part $-\Pi$ where $\Pi$ projects onto the damped coordinates.
+
+\subsection{One column and a diagonal metric}
+To keep the reverse coupling fixed we arrange that the metric on
+the two ends of each coupling has a prescribed ratio. Let
+$0<\xi\le1$ be rational and write $\kappa_i=1+\xi s_i$.
+We will take $\xi=1$ for the single-entry assertion. The smaller
+values will be used for the positive realization.
+
+One group $X$ consists of a tensor $T_X$, a $d$-vector $P_X$ and
+a scalar $z_X$. For each $i$ another group $Y_i$ contains two
+tensors $T_i,\widehat T_i$, a $d$-vector $P_i$, a scalar $z_i$ and
+a two-vector $R_i$. Each tensor obeys $\dot T=K(v)T$ with its own
+rows $CT=0$. All copies share the same input. Denote their
+distinguished coordinates by $\alpha,\beta_i,\gamma_i$ for
+$T_X,T_i,\widehat T_i$, respectively.
+
+The rest of the undamped equations are
+\begin{equation}\label{eq:couple}
+ \begin{aligned}
+ \dot P_X&=AP_X+v b_* z_X,&
+ \dot z_X&=-v b_*\tp P_X+v\sum_i(R_i)_1,\\
+ \dot P_i&=AP_i+v b_* z_i,&
+ \dot z_i&=-v b_*\tp P_i+v(R_i)_1,\\
+ \dot R_i&=L_i J R_i-v e_1z_i-\kappa_i v e_1 z_X ,
+ \end{aligned}
+\end{equation}
+where $e_1=(1,0)\tp$. Give every coordinate in $X$ weight one
+and every coordinate in $Y_i$ weight $1/\kappa_i$ in a diagonal
+quadratic form. The generator in \eqref{eq:couple} is skew-adjoint
+in this form. In particular the cross term from $v(R_i)_1$ in
+$\dot z_X$ cancels the one from $-\kappa_i v e_1 z_X$ in
+$\dot R_i$.
+
+We add fixed output rows within each group. The following notation
+specifies \emph{linear} equations. A product of $\alpha$, $\beta_i$
+or $\gamma_i$ with a normalized quantity denotes its fixed row on
+$T_X$, $T_i$ or $\widehat T_i$, respectively. For example
+$\beta_i E_i-\gamma_i P$ means the row array for $E_i$ applied to
+$T_i$ minus the row array for $P$ applied to $\widehat T_i$. With
+this convention require
+\begin{equation}\label{eq:outputcouple}
+ \begin{aligned}
+  P_X&=\alpha(P+\textstyle\sum_i E_i),& z_X&=\alpha z,\\
+  P_i&=\beta_i E_i-\gamma_i P,& z_i&=-\gamma_i z,
+       &R_i&=\beta_i r_i,\\
+  d_0\widehat T_i&=(d_0+\xi d_i)T_i .
+ \end{aligned}
+\end{equation}
+To form the actual matrices add one damped coordinate of the same
+group for each output row. Use the output array and its negative
+transpose as in \eqref{eq:damping} and damping $-\Id$. The weights
+are constant within each group, so the couplings remain skew-adjoint.
+The derivative of the full squared norm is minus twice the squared
+norm of the damped coordinates. There are exactly $p$ varying entries,
+all at $v=1/2$, in the column $z_X$ and rows $(R_i)_1$.
+They are $-\kappa_i/2$.
+
+\begin{lemma}\label{lem:scale}
+The system \eqref{eq:couple}--\eqref{eq:outputcouple} with its
+tensor equations satisfies both criteria at the start of
+Section~\ref{sec:pairs}. On a nonzero lossless motion,
+$\alpha=\beta_i\ne0$ and $\gamma_i=\kappa_i\alpha$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+If all tensors vanish then \eqref{eq:outputcouple} gives zero in
+every undamped coordinate. Otherwise, by Theorem~\ref{thm:scalar},
+all the nonzero tensors are multiples of the same normalized solution.
+The scales $\alpha,\beta_i,\gamma_i$ are constants, possibly zero.
+Since $\Delta\ne0$ almost everywhere, the last row of
+\eqref{eq:outputcouple} gives
+\begin{equation}\label{eq:scale}
+ \gamma_i=(1+\xi\rho_i)\beta_i .
+\end{equation}
+Now compare the derivatives of \eqref{eq:outputcouple} with
+\eqref{eq:couple}. The terms $-v\alpha b_*\tp P$ in $\dot z_X$
+and $\beta_i L_i J r_i$ in $\dot R_i$ each occur on both sides.
+Cancelling them and substituting $b_*\tp E_i=(r_i)_1$ gives
+\begin{equation}\label{eq:match}
+ v\sum_i(\beta_i-\alpha)\cos L_i\theta=0,\qquad
+ v(\gamma_i-\kappa_i\alpha)z=0 .
+\end{equation}
+Both $v$ and $z$ are nonzero almost everywhere. Distinct positive
+frequencies give linearly independent cosines on every interval,
+by the Laurent polynomial identity. Thus
+$\beta_i=\alpha,\ \gamma_i=\kappa_i\alpha$. The common scale is
+nonzero since otherwise all tensors vanish. Comparison with
+\eqref{eq:scale} gives $\rho_i=s_i$. The remaining coordinates are
+determined linearly by the tensors, so the dimension is at most one.
+
+Conversely take a normalized solution with parameter $s$ and choose
+$\alpha=\beta_i=1,\ \gamma_i=\kappa_i$. Use these multiples for
+the tensors and define the remaining coordinates by
+\eqref{eq:outputcouple}. Equations \eqref{eq:scale} and
+\eqref{eq:match} hold. The $P$ equations follow from
+$\dot E_i=AE_i$ and \eqref{eq:tools}, while
+\[
+ -v b_*\tp P_i+v(R_i)_1
+ =-v\beta_i(r_i)_1+v\gamma_i b_*\tp P+v\beta_i(r_i)_1
+ =-\gamma_i\dot z .
+\]
+This verifies all equations, including the case of a partial arc.
+\end{proof}
+
+\subsection{Periodic tests and strict contraction}
+We collect the dynamical consequences for both constructions.
+The bound on the dimension of the lossless subspace also controls
+areas. For an operator $U$,
+write $\bigwedge^2 U$ for its action on alternating two-vectors.
+In an inner product the induced operator norm is the product of the
+two largest singular values, by a singular value decomposition.
+
+\begin{proposition}\label{prop:dynamics}
+In either construction the exponent at $s$ is zero if there is an
+infinite path of parameter $s$, and is strictly negative otherwise.
+A hull law of period $t_0$ failing exponential decay exists exactly
+for $t_0=l\pi$ with a cycle of length $l\ge1$ of parameter $s$.
+All countably valued hull laws contract strictly on positive
+intervals in the indicated norm. The constant hulls are uniformly
+Hurwitz. There exist $C_2,a_2>0$ such that for all parameters held
+fixed and all hull transitions,
+\begin{equation}\label{eq:area}
+ \norm{\textstyle\bigwedge^2\Phi(t,0)}_2\le C_2\ee^{-a_2 t}
+ \qquad (t\ge0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The energy identity and Lemma~\ref{lem:contact} give the exponent
+test by \eqref{eq:ranktwo} or Lemma~\ref{lem:scale}, together
+with Theorem~\ref{thm:scalar}(2). Failure
+of periodic decay is equivalent to a nonzero lossless trajectory
+for that periodic law, as proved after \eqref{eq:output}. A periodic
+matrix law can be represented by periodic values of $v$. Conversely
+a periodic input gives a periodic matrix law. This proves the
+period assertion including the converse.
+
+A countably valued matrix law has a countably valued representative
+$v$ by choosing one representative per value. Preservation of the
+norm of any nonzero vector on an interval would give a nonzero
+lossless motion, excluded by Theorem~\ref{thm:scalar}(1). Since
+operator norms are attained, contraction is strict. In particular
+every constant hull matrix has transition norm strictly below one
+at time one. This bound is uniform by compactness of $(s,v)$ and
+continuity of the matrices and norms, giving a uniform negative
+upper bound on spectral abscissae.
+
+For every hull input, preservation of norm on an interval is possible
+on a subspace of dimension at most one. In the indicated inner product
+all singular values of a transition are at most one, so the second
+is strictly less than one. At time one the set of transitions
+together with the parameter is compact. Indeed after taking a
+convergent subsequence of parameters we can pass to the limit in
+the primitive argument of Lemma~\ref{lem:closure}, since the
+generators depend uniformly continuously on the parameter.
+Consequently the area norms at time one have a common upper bound
+strictly less than one.
+Multiplying over unit intervals and using uniform equivalence of the
+metrics gives \eqref{eq:area}.
+\end{proof}
+
+Thus the obstruction at exponent zero can persist when there is
+uniform exponential contraction of all areas. The nondecaying listed
+trajectory from Lemma~\ref{lem:contact} still loses norm on every
+positive interval.

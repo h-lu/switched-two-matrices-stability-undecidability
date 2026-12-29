@@ -1,0 +1,412 @@
+\section{Encoding an edge by one scalar input}\label{sec:pulses}
+For a pair of matrices we write the convexified generator as an
+affine function of $0\le v\le1/2$. Our first task is to construct
+a skew-symmetric linear system with fixed linear outputs whose motions
+with zero output describe paths of \eqref{eq:F}. The parameter $\rho$
+is still free. We state the properties needed later, including the
+linear functions used to fix $\rho$ by matrix entries.
+
+\begin{theorem}\label{thm:scalar}
+For every bounded polynomial relation \eqref{eq:F} with the designated
+coordinates of Section~\ref{sec:relation}, one can effectively construct
+a rational skew-symmetric pencil $K(v)$ and a fixed rational matrix $C$
+with the following properties.
+\begin{enumerate}
+\item For any interval of positive length and any measurable input
+$v$ taking values in $[0,1/2]$, the space
+of solutions of
+\begin{equation}\label{eq:scalar}
+ \dot T=K(v)T,\qquad CT=0
+\end{equation}
+has dimension at most one. A distinguished coordinate $h_T$ has
+zero row and column in $K(v)$ and is nonzero on every nonzero such
+solution. If a nonzero solution exists, $v$ is nonzero almost
+everywhere and is not essentially countably valued on any subinterval.
+\item Each nonzero solution determines a constant parameter $\rho\in I^p$.
+For each $\rho$, a solution on $[0,\infty)$ with $h_T=1$ and that
+parameter exists for some input exactly when there is an infinite
+path of parameter $\rho$. For each $t_0>0$, such a half-line solution
+exists for some input of period $t_0$ exactly when $t_0=l\pi$ for
+an integer $l\ge1$ and there is a cycle of length $l$ of parameter
+$\rho$.
+\item On solutions normalized by $h_T=1$, fixed rational linear
+functions of $T$ give a column $P$, a scalar $z$, and $p$ plane vectors
+$r_i$ with
+\begin{equation}\label{eq:tools}
+ \begin{aligned}
+  \dot P&=AP+v b_* z,&\qquad \dot z&=-v b_*\tp P,\\
+  r_i&=(\cos L_i\theta,\sin L_i\theta)\tp,& \theta&=t+\phi .
+ \end{aligned}
+\end{equation}
+Here $\phi$ is a real constant, $z\ne0$ almost everywhere,
+$A$ is rational skew-symmetric,
+$b_*$ is rational and the $L_i$ are distinct positive even integers.
+There are rational linear images $E_i$ of $r_i$ with
+$\dot E_i=AE_i$, $b_*\tp E_i=(r_i)_1$. Further fixed rational rows
+give $\Delta^2$ and $\rho_i\Delta^2$ for a real function $\Delta$
+nonzero almost everywhere.
+\end{enumerate}
+\end{theorem}
+
+To prove Theorem~\ref{thm:scalar}, we first construct $P,z$ and
+specify the possible functions $\ell P$ on arcs, for a fixed row
+$\ell$.
+Section~\ref{sec:motions} gives polynomial equations selecting those
+arcs and proves a uniqueness statement over $\C$.
+Section~\ref{sec:tensors} explains why that statement permits linear
+outputs. The matrices will be chosen before $v$, and the only
+test on a trajectory will be $CT=0$.
+
+\subsection{A skew equation in derivative coordinates}
+Write $k$ for the vertex dimension. Choose an even integer $d$ with
+\begin{equation}\label{eq:d}
+ d\ge\max\{4p+4,r(r+1)/2+3\},\qquad r=2k+2 .
+\end{equation}
+Set $H=d+1$ and take $m\ge H+k+2$, to be increased below. Put
+$N=4m$, $L_i=12mi$ for $1\le i\le p$, and
+\begin{equation}\label{eq:A}
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ A=\bigoplus_{\nu=1}^{d/2}\omega_\nu J,\qquad
+ b_*=d^{-1}(1,0,\ldots,1,0)\tp ,
+\end{equation}
+where the first $d/2-p$ frequencies are $\omega_\nu=\nu/(4d)$ and
+the remaining $p$ frequencies are $L_1,\ldots,L_p$ in order. Each
+plane has the same pair of components $(1/d,0)$ in $b_*$.
+Use two independent vector spaces with coordinates $x=(h,P,z)$,
+$P\in\R^d$, and $q=(\tau,c,w)$. Their equations are
+\begin{equation}\label{eq:chain}
+ \begin{aligned}
+ \dot h&=0,& \dot P&=AP+v b_* z,& \dot z&=-v b_*\tp P,\\
+ \dot\tau&=0,& \dot c&=-w,&\dot w&=c.
+ \end{aligned}
+\end{equation}
+Both generators are skew-symmetric. We will also allow complex
+initial states, with $v$ always real and measurable in $[0,1/2]$.
+
+The columns $b_*,A b_*,\ldots,A^{d-1}b_*$ are independent. In a complex
+eigenbasis all components of $b_*$ are nonzero and the eigenvalues are
+distinct, giving a Vandermonde matrix after row scalings. There is
+therefore a rational row $\ell$ with
+$\ell A^j b_*=0$ for $0\le j<d-1$ and $\ell A^{d-1}b_*=1$. The rows
+$\ell A^j$ for $0\le j<d$ are independent too, as their products
+with the column basis have ones on the antidiagonal and zeros above it.
+
+For a smooth scalar function $f$ define the column of differential
+operators $\cP$ and the scalar operator $\cL$ by
+\begin{equation}\label{eq:jet}
+ \ell A^j\cP f=f^{(j)}\quad(0\le j<d),\qquad
+ \cL f=f^{(d)}-\ell A^d\cP f.
+\end{equation}
+Thus $\cP f$ represents the jet of $f$, its derivatives of orders
+zero through $d-1$, in a fixed basis. By Cayley--Hamilton,
+$\cL=\det(\partial\Id-A)$ with $\partial=d/dt$. If $f=\ell P$
+is smooth on an interval in \eqref{eq:chain}, successive
+differentiation in the row coordinates gives
+\begin{equation}\label{eq:P}
+ P=\cP f,\qquad vz=\cL f .
+\end{equation}
+The first $d-1$ rows give successive derivatives without any input
+term, and the last gives the second equation. Conversely
+\eqref{eq:P} implies the full equation for $P$. For real $P$ with
+$\norm P_2<1$, taking $z=(1-P\tp P)^{1/2}$ also gives the $z$
+equation by differentiating the constant energy.
+
+\subsection{What the scalar input determines}
+We need to compare two solutions for the same $v$ on an arbitrarily
+short interval. We will obtain a rational function of $Z=\ee^{\ii t}$
+from the input and use its coefficients at infinity. Write
+$V_j=\cP(\ii j)$ and $\mu_j=\cL(\ii j)$ for the polynomial symbols.
+For $\abs j\le N$,
+\begin{equation}\label{eq:res}
+ \mu_j\ne0,\qquad V_j=(\ii j\Id-A)^{-1} b_*\mu_j,\qquad \ell V_j=1 .
+\end{equation}
+Indeed the frequencies in \eqref{eq:A} avoid all these integers,
+and the $P$ equation in \eqref{eq:P} applies to $\ee^{\ii jt}$.
+For $1\le j\le N$ put
+\begin{equation}\label{eq:freq}
+ a_j=b_*\tp(j^2\Id+A^2)^{-1}b_*
+     =d^{-2}\sum_{\nu=1}^{d/2}\frac1{j^2-\omega_\nu^2},
+ \qquad D_j=a_j^{-1}.
+\end{equation}
+The low frequencies contribute at least $(d/2-p)/j^2$ inside the
+sum, and the high frequencies contribute at worst $-p/(8j^2)$
+since $L_i\ge3N$. Thus $a_j>0$. Each summand decreases strictly
+on $[1,N]$ and $a_1<4$ since the low frequencies are at most $1/8$.
+Consequently $D_j>1/4$ and the $D_j$ increase strictly.
+For positive $l,j\le N$ we have
+\begin{equation}\label{eq:cross}
+ V_l\tp V_j=-\mu_l\mu_j\frac{l a_l+j a_j}{l+j}.
+\end{equation}
+In fact $b_*\tp(\ii j\Id-A)^{-1}b_*=-\ii j a_j$ by the plane blocks.
+Since $A\tp=-A$, the two commuting resolvents in $V_l\tp V_j$ are
+$(\ii l\Id+A)^{-1}$ and $(\ii j\Id-A)^{-1}$. Their product equals
+their sum divided by $\ii(l+j)$, which gives \eqref{eq:cross}.
+
+The missing coefficient at frequency $N-1$ in the next lemma will
+allow us to determine a phase from the coefficient at $N-2$.
+
+\begin{lemma}\label{lem:fourier}
+Suppose $(P,z)$ solves the corresponding equations of
+\eqref{eq:chain} on an open interval and
+$f=\ell P=\sum_{j=-N}^N F_j Z^j$ is nonzero as a function.
+Then $v,z$ are nonzero almost everywhere and $v^2$ agrees there with
+a rational function $\mathcal U(Z)$. A highest frequency $j>0$
+gives $\mathcal U(\infty)=D_j$, and a lowest frequency $-j<0$
+gives $\mathcal U(0)=D_j$.
+\begin{enumerate}
+\item If $F_0=0$, both signs of frequency occur. For the same input
+all solutions of this form with $F_0=0$ are proportional over $\C$,
+and each is real up to a scalar.
+\item If $F_NF_{N-2}\ne0$ and $F_{N-1}=0$, the coefficient of $Z^{-2}$
+at infinity is, with $j=N-2$,
+\begin{equation}\label{eq:second}
+ 2D_N\,\frac{F_j}{F_N}\frac{\mu_j}{\mu_N}\,
+ \frac{j(a_N-a_j)}{(N+j)a_N}.
+\end{equation}
+In particular $\mathcal U$ determines $F_j/F_N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The bilinear energy $B=P\tp P+z^2$ is constant. The Laurent
+polynomial $g=\cL f$ is nonzero by \eqref{eq:res}, and $vz=g$
+almost everywhere. Its zeros are isolated, so
+\begin{equation}\label{eq:rational}
+ v^2=\mathcal U(Z)=\frac{g^2}{B-P\tp P}
+ \quad\text{almost everywhere}.
+\end{equation}
+The leading terms give $D_j$ of \eqref{eq:freq} at infinity since
+$V_j\tp V_j=-\mu_j^2 a_j$. The lowest terms at zero give the
+other value using the conjugate identity for negative frequency.
+Two rational functions agreeing almost everywhere on any arc agree
+identically. In particular the conjugate solution, with coefficients
+$\overline{F_{-j}}$, gives the same $\mathcal U$.
+
+\parthead{1}
+For a negative-only sum let $-l$ be the lowest frequency and $-j$
+the highest. By conjugation the value at infinity must be $D_l$.
+If $B\ne0$, the quotient there tends to zero. If $B=0$, the highest
+terms give $D_j$, so $j=l$. A single frequency with $B=0$ gives
+the constant quotient $D_j>1/4$, also impossible. Conjugation
+excludes positive-only sums. All solutions under consideration now
+have the same positive highest frequency, determined by $v^2$.
+Cancelling this coefficient in two such sums leaves either zero or
+a sum with a smaller highest frequency, which is impossible. If the
+sum is zero, \eqref{eq:P} gives $P=0$ and $vz=0$ for the difference,
+so $z=0$ by continuity and nonvanishing of $v$ almost everywhere.
+This proves proportionality. The real and imaginary parts are
+solutions, so a nonzero one spans the line.
+
+\parthead{2}
+The leading coefficient of $g^2$ is $F_N^2\mu_N^2$ and that of
+$B-P\tp P$ is $F_N^2\mu_N^2a_N$. Both coefficients one degree
+lower vanish. Two degrees lower the coefficients are
+$2F_N F_j\mu_N\mu_j$ and $-2F_N F_j V_N\tp V_j$, respectively.
+Dividing and using \eqref{eq:cross} gives \eqref{eq:second}.
+All factors besides $F_j/F_N$ are fixed and nonzero.
+\end{proof}
+
+\subsection{Functions on a half-turn}
+The scalar functions must satisfy three requirements. Their endpoints
+must retain exactly one vertex each. On a full half-turn only one
+orientation of an edge should be feasible. The two highest selected
+Fourier coefficients must be independent of the edge.
+
+With $\theta$ a phase, primes denoting derivatives in $\theta$, put
+\begin{equation}\label{eq:data}
+ \begin{aligned}
+ U&=(1+\cos\theta)/2,& V&=1-U,\\
+ B_j&=(U^{H+j})',& \widetilde B_j&=(V^{H+j})'
+                   \qquad(1\le j\le k).
+ \end{aligned}
+\end{equation}
+Write $\mathcal B=(B_1,\ldots,B_k,\widetilde B_1,\ldots,
+\widetilde B_k)$ as a row. To distinguish the two orientations use
+\begin{equation}\label{eq:pulse}
+ \begin{aligned}
+ O&=\sin^{2m+1}\theta,&
+ E&=E_0(\sin^2\theta),\\
+ E_0(X)&=X^m\sum_{j=0}^m\binom{1/2}{j}(X-1)^j,&
+ g_\pm&=E'\mp O'.
+ \end{aligned}
+\end{equation}
+The shift $\theta\mapsto\theta+\pi$ exchanges the data groups in
+\eqref{eq:data} and interchanges $g_+,g_-$ in \eqref{eq:pulse}. For an ordered pair of vertices write
+$\zeta=(a\tp,b\tp)\tp$ in the data expressions. The scalar
+functions used on a half-turn will be
+\begin{equation}\label{eq:f}
+ f_\pm(\theta,\zeta)=\epsilon+\sigma g_\pm(\theta)
+                         +\eta\mathcal B(\theta)\zeta .
+\end{equation}
+All terms after $\epsilon$ are derivatives of periodic functions.
+The data frequencies are at most $H+k$ in absolute value and
+those of $O'$ are at most $2m+1$. In $E'$, the frequencies $N$ and
+$N-2$ are both present and $N-1$ is absent. Indeed the last summand
+of $E$ is a nonzero multiple of
+$4^{-m}\sin^{2m}(2\theta)$, with highest frequency $4m$ and only
+multiples of four. The penultimate summand has degree $4m-2$ in
+sines and cosines with nonzero top coefficient, and all earlier
+terms have lower degree. Thus the coefficients required in
+Lemma~\ref{lem:fourier}(2) come solely from $\sigma E'$.
+
+We choose the rational constants so that the phase determines the
+orientation on every complete half-turn. Recall that $\ell$ and
+the operators in \eqref{eq:jet} depend on $m$.
+
+\begin{lemma}\label{lem:size}
+One can effectively choose $m$ and positive rationals
+$\epsilon,\sigma,\eta$ such that for every real
+$\zeta\in[-1,1]^{2k}$, on $0\le\theta\le\pi$ for $f_+$ and
+$\pi\le\theta\le2\pi$ for $f_-$,
+\begin{equation}\label{eq:bounds}
+ \norm{\cP f}_2<1/4,\qquad
+ 0<\frac{\cL f}{\sqrt{1-\norm{\cP f}_2^2}}<1/2.
+\end{equation}
+For the opposite choice on either half-turn there is an interior
+point where $\abs f>\norm\ell_2$.
+\end{lemma}
+
+\begin{proof}
+Use
+\[
+ \epsilon=\frac1{64(1+\norm{\cP 1}_1+\mu_0)},\quad
+ \sigma=4(1+\norm\ell_1),\quad g_0=\epsilon\mu_0>0 .
+\]
+Here $\mu_0=\prod_\nu\omega_\nu^2$ and we use the vector norm
+$\norm\ell_1=\sum_{j=1}^d\abs{\ell_j}\ge\norm\ell_2$.
+We first bound
+$\sigma g_+$ on the upper half-turn, including derivatives.
+On $0\le y\le1$ the polynomial $R(y)=E_0(y^2)-y^{2m+1}$ satisfies
+\begin{equation}\label{eq:approx}
+ \abs{R(y)}\le y^{2m}(1-y^2)^{m+1}\le4^{-m}.
+\end{equation}
+Indeed the terms of the binomial series for $\sqrt{1-x}$ after
+the constant have negative coefficients with absolute sum one,
+by monotone convergence as $x$ increases to one. Substitute
+$x=1-y^2$ and bound the tail.
+
+For a polynomial of degree at most $N$ on $[0,1]$, differentiation
+costs at most $4N^3$ in sup norm. To see this, expand in the
+polynomials $T_j(2y-1)$ defined by $T_j(\cos t)=\cos(jt)$.
+Cosine orthogonality bounds the coefficients by twice the original
+sup norm. Also $\norm{T_j'}_\infty\le j^2$ on $[-1,1]$ from
+$\abs{\sin(jt)}\le j\abs{\sin t}$. Summation gives the bound.
+Iterate it on $R$ starting from \eqref{eq:approx}. In differentiating $R(\sin\theta)$ at step
+$j+1$, each term has at most $j$ inner derivative factors and
+one outer derivative to differentiate. Hence for all derivatives
+through order $d$ of $g_+=(R(\sin\theta))'$ the bound is
+\begin{equation}\label{eq:choose}
+ (d+1)!\,(4N^3)^{d+1}4^{-m}.
+\end{equation}
+Increase $m$ until \eqref{eq:choose} times $\sigma$ and the sum
+of the absolute coefficients of all operators in $\cP,\cL$ is
+less than $g_0/8$. This terminates. With $d$ fixed, the coefficients
+obtained by inversion in \eqref{eq:jet} and in the definition of
+$\ell$ are rational functions of $m$ with no poles here. Each nonzero rational function has eventually constant sign,
+so the absolute coefficient sums and $1/g_0$ grow at most
+polynomially. Translation gives the same
+bound for $g_-$ on the lower half-turn.
+
+Next take $\eta>0$ rational small enough for the same bound $g_0/8$
+on the data contribution to both $\norm{\cP f}_1$ and $\abs{\cL f}$
+on the whole circle. For instance the sums of absolute Fourier
+coefficients of $U,V$ are one, so for their powers in
+\eqref{eq:data} the derivative bounds through order $d+1$ are
+at most $(H+k)^{d+1}$. It suffices to multiply this by $2k\eta$
+and the same operator coefficient sum. Now
+$\norm{\cP f}_2\le 1/64+g_0/4$ and
+$3g_0/4\le\cL f\le5g_0/4$, with $g_0\le1/64$.
+This proves \eqref{eq:bounds}.
+
+At $\cos\theta=1/\sqrt{2m+1}$ in the upper half-turn,
+\[
+ \abs{O'}=\sqrt{2m+1}\,(1-1/(2m+1))^m
+          \ge \sqrt{2m+1}/2>1
+\]
+by the binomial inequality. There $f_-=f_++2\sigma O'$, so
+$\abs{f_-}\ge2\sigma-\norm\ell_2/4>\norm\ell_2$ by
+\eqref{eq:bounds} and $\ell\cP f_+=f_+$. The other half-turn
+follows by translation and exchange of the two groups.
+\end{proof}
+
+\subsection{Recovery of the vertex coordinates}
+We need ranks at the ends of the half-turns, in their interiors,
+and for complex phases. A finite complex phase means
+$c^2+w^2=1$ with $c,w\in\C$. Locally one may take
+$c=\cos\theta,w=\sin\theta$ by a logarithm of $c+\ii w\ne0$.
+Define
+\begin{equation}\label{eq:M}
+ M=\eta[\cP B_1,\ldots,\cP B_k,\cP\widetilde B_1,\ldots,
+             \cP\widetilde B_k],\qquad
+ G_\pm=\cP(\epsilon+\sigma g_\pm).
+\end{equation}
+Thus $P=G_\pm+M\zeta$ on the proposed arc.
+By the first $d-1$ row coordinates we mean $\ell A^j$ for
+$0\le j\le d-2$.
+
+\begin{lemma}\label{lem:ranks}
+The following ranks hold for the functions in \eqref{eq:M}.
+\begin{enumerate}
+\item At $\theta=0$ the first $k$ columns of $M$ are independent
+and the last $k$ are zero. At $\theta=\pi$ the groups exchange roles.
+At both endpoints $G_+=G_-=\epsilon\cP 1$.
+\item At every finite complex phase with $w\ne0$ the columns of
+$[M,\cP O']$ are independent already in the first $d-1$ row
+coordinates.
+\item The Fourier coefficient matrix of the $2k$ scalar functions
+in $\mathcal B$, restricted to positive frequencies, has rank
+$2k$. The same holds for negative frequencies.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\parthead{1}
+At zero the vanishing assertions follow from the powers of $V$
+and $\sin\theta$. A nonzero combination of the $B_j$ has the form
+$U' U^H Q(U)$ with $Q$ a nonzero polynomial of degree at most $k-1$.
+Since $U'$ has order one and $U-1$ order two, the vanishing order is
+at most $2k-1<d$. This proves independence by \eqref{eq:jet}.
+Translation gives the result at $\pi$.
+
+\parthead{2}
+Divide the data functions and $O'$ by $U'\ne0$ and take the local
+parameter $X=U\ne0,1$. Up to nonzero constants, the data functions
+are then the polynomial entries of the list of $r=2k+2$ functions
+\begin{equation}\label{eq:wrons}
+ \begin{gathered}
+ X^{H+j-1},\quad(1-X)^{H+j-1}\quad (1\le j\le k),\\
+ Y=X^{m-1/2}(1-X)^{m-1/2},\qquad XY.
+ \end{gathered}
+\end{equation}
+The remaining function $O'/U'$ is a nonzero constant times
+$(2X-1)Y$ for a local square root. The polynomial group is
+independent. At $X=0$ the first group vanishes to order at least
+$H$, whereas a nonzero combination of $(1-X)^{H+j-1}$ has order
+at most $k-1$. A nonzero $(a+bX)Y$ cannot be a polynomial, since
+its square has odd vanishing order at zero. Thus the functions
+in \eqref{eq:wrons} are independent on every such disk.
+
+Their Wronskian is not identically zero. Indeed by constant column
+operations on the Taylor series one obtains functions with distinct
+vanishing orders, and the lowest coefficient in the determinant
+is a nonzero multiple of the Vandermonde determinant of these orders
+in the falling factorial basis. For a function $X^a(1-X)^b$ in
+\eqref{eq:wrons}, its $j$th derivative divided by itself and
+multiplied by $[X(1-X)]^j$ is a polynomial of degree at most $j$
+by induction. After these column and row factors are removed, the
+Wronskian is a nonzero polynomial of degree at most $r(r-1)/2$.
+The removed factors are units on the disk. If a nontrivial
+combination has order $u\ge r-1$, use it as one column in an
+invertible change of basis. The Wronskian then has order at least
+$u-r+1$. Consequently $u\le r(r-1)/2+r-1<d-1$ by
+\eqref{eq:d}. This order bound
+is preserved under the local change of parameter and multiplication
+by $U'$. The jet through order $d-2$ therefore detects every
+nonzero combination.
+
+\parthead{3}
+All $2k$ data functions are odd in $\theta$. In any combination,
+vanishing of the positive coefficients gives vanishing of all the
+negative ones and conversely. The constant coefficient is zero.
+Independence in (2) proves the two ranks.
+\end{proof}

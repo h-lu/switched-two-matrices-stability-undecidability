@@ -1,0 +1,329 @@
+\section{Polynomial constraints and uniqueness for a fixed input}\label{sec:motions}
+The functions in \eqref{eq:f} use two vertices as constant
+coefficients. We must impose their existence using only the current
+state of \eqref{eq:chain}. We first express membership in a column space
+by minors. The differential equation will then imply constancy of the
+coefficients. To pass to linear equations on tensors we need control of
+all complex projective solutions and their first variations.
+
+\subsection{Equations in the two factors}
+A polynomial in $(x,q)$ is bihomogeneous if it is homogeneous in each
+factor separately. Fix any time in the interval as initial time.
+A projective solution is a solution of \eqref{eq:chain} with
+nonzero complex initial vector in each factor,
+satisfying the given bihomogeneous equations at every time, modulo
+independent nonzero constant rescalings of the two factors. We call it
+\emph{simple} if every variation of the initial vectors satisfying the
+linearized equations at all times for the same input consists only of
+the two scalar variations. All linear evolutions here are invertible.
+
+\begin{construction}\label{con:eq}
+For \eqref{eq:F} impose
+\begin{equation}\label{eq:quadrics}
+ c^2+w^2=\tau^2,\qquad P\tp P+z^2=h^2 .
+\end{equation}
+In the chart $\tau=1$ use the union of two systems, one per sign.
+For each sign take the equations
+\begin{equation}\label{eq:wedge}
+ (P-hG_\pm)\wedge M=0,\qquad P\wedge G_\pm\wedge M=0 .
+\end{equation}
+Here the wedge denotes all maximal minors with the listed vectors
+and all columns of $M$ in order. The second equation will be used
+at $\tau=0$.
+
+For every choice of $2k$ rows let $\delta$ be the corresponding
+minor of $M$. Write $N_\pm$ for the vector of Cramer numerators with
+right side $P-hG_\pm$ on these rows. Denote by $S_+$ the identity
+on the two groups of $k$ entries and by $S_-$ their exchange. For each
+component $F_j$ of degree $e_j$ take also the equation
+\begin{equation}\label{eq:cramer}
+ (h\delta)^{e_j} F_j\big(S_\pm N_\pm/(h\delta)\big)=0,
+\end{equation}
+expanded as a polynomial. Constant equations are read literally.
+All these equations are homogeneous in $x$.
+
+For homogeneity in $q$, first expand each expression on the circle
+into powers of $Z_0=c+\ii w$ with $Z_0^{-1}=c-\ii w$. A Laurent
+term of exponent $j$ is represented by
+\[
+ \tau^{D-\abs j}
+ \begin{cases}
+ (c+\ii w)^j & j\ge0,\\
+ (c-\ii w)^{-j} & j<0 ,
+ \end{cases}
+\]
+where $D$ is the largest absolute exponent. For each of the two
+wedges in \eqref{eq:wedge} expand the \emph{whole wedge} first
+and take a common $D$ over its components. Discard identically zero
+expressions. The resulting coefficients are rational and real by
+conjugate symmetry. Finally take all products of an equation for
+one sign and an equation for the other sign, in addition to the two
+equations \eqref{eq:quadrics}.
+\end{construction}
+
+These products vanish exactly on the union. At a finite phase
+$w\ne0$ after normalization $\tau=1$, the columns of $M$ have full
+rank. If $h=1$, the equations for a sign then say exactly
+\begin{equation}\label{eq:member}
+ P=G_\pm+M\zeta,\qquad F(S_\pm\zeta)=0.
+\end{equation}
+Indeed some $\delta\ne0$ recovers $\zeta$ in \eqref{eq:cramer}.
+Conversely column membership gives $N_\pm=\delta\zeta$ for every
+choice of rows, even when the minor vanishes. At $h=0$ we will need
+only the implication $P\in\op{im}M$.
+
+\subsection{Projective points with a vanishing constant coordinate}
+A real trajectory satisfying \eqref{eq:quadrics} cannot have a
+vanishing constant coordinate unless the corresponding factor is
+zero. Over $\C$ the two quadrics allow isotropic vectors. We exclude
+them using the dynamics.
+
+\begin{lemma}\label{lem:infty}
+Every projective solution of Construction~\ref{con:eq} on a positive
+interval satisfies $\tau h\ne0$.
+\end{lemma}
+
+\begin{proof}
+\step{Case 1. $\tau=0$}
+Exactly one of $c+\ii w,c-\ii w$ is nonzero. It remains nonzero
+throughout by \eqref{eq:chain}. Suppose first $c+\ii w\ne0$.
+By Lemma~\ref{lem:ranks}(3), constant invertible complex column
+operations on the scalar data functions give distinct highest positive
+frequencies $\nu_1,\ldots,\nu_{2k}$, all at most $H+k$.
+Indeed one can eliminate in descending order of positive frequency.
+The corresponding columns of $M$ have leading vectors proportional
+to $V_{\nu_i}$. Each $G_\pm$ has leading vector proportional to
+$V_N$. In the first $d-1$ row coordinates these vectors are
+independent, since \eqref{eq:jet} gives the columns
+$((\ii\nu)^j)_{0\le j\le d-2}$ at distinct frequencies.
+
+Column operations multiply the wedge by a nonzero scalar. Thus
+$G_\pm\wedge M$ has highest exponent $N+\sum_i\nu_i$, and
+the wedge of $M$ alone has highest exponent $\sum_i\nu_i$.
+The negative extremes are their opposites by reality before column
+operations. The top coefficients of $P\wedge G_\pm\wedge M$ are
+nonzero as a vector of linear forms in the free column $P$, since
+$d>2k+1$. With the degrees chosen in Construction~\ref{con:eq},
+only the top positive terms remain at $\tau=0$. Therefore the first
+wedge in \eqref{eq:wedge} gives $h=0$ and the second gives
+\begin{equation}\label{eq:infspan}
+ P\in\Span_\C\{V_{\nu_1},\ldots,V_{\nu_{2k}},V_N\}.
+\end{equation}
+This holds for both signs, at every time.
+
+Write $P=\sum_\nu b_\nu(t)V_\nu$ over the frequencies in
+\eqref{eq:infspan}. The
+coefficients are absolutely continuous on compact subintervals.
+In the first $d-1$ row coordinates \eqref{eq:chain} now gives
+\[
+ \sum_\nu(\dot b_\nu-\ii\nu b_\nu)(\ii\nu)^j=0
+                 \qquad(0\le j\le d-2)
+\]
+almost everywhere, so each $b_\nu$ is a constant times
+$\ee^{\ii\nu t}$. The function $\ell P=\sum_\nu b_\nu$ cannot vanish
+identically, since then $P=0$ and $z=0$ by \eqref{eq:quadrics},
+contradicting $x\ne0$. The resulting positive-only sum contradicts
+Lemma~\ref{lem:fourier}(1). When $c-\ii w\ne0$ the conjugate
+solution is in the case just excluded.
+
+\step{Case 2. $\tau\ne0$, $h=0$}
+Normalize $\tau=1$ and write $c+\ii w=\chi\ee^{\ii t}$ with
+$\chi\in\C\setminus\{0\}$. Choose a nonempty open subinterval
+where $w\ne0$. We have $P=M\zeta$ there, with $\zeta$ locally
+absolutely continuous by any locally invertible row minor.
+For constant coefficients every column in \eqref{eq:M} satisfies
+the first $d-1$ equations in the row coordinates of $P$, since
+the phase derivative is the time derivative. Comparing with the
+equations for $P$ gives
+\begin{equation}\label{eq:const}
+ \ell A^j M\dot\zeta=0\quad(0\le j\le d-2)
+ \quad\text{almost everywhere}.
+\end{equation}
+Thus $\zeta$ is constant by Lemma~\ref{lem:ranks}(2).
+The function $\ell P$ is a Fourier polynomial with zero constant
+term. It cannot be identically zero by \eqref{eq:P} and
+\eqref{eq:quadrics}. By Lemma~\ref{lem:fourier}(1) the pair
+$(P,z)$ is real up to a single scalar. Its bilinear energy cannot
+be zero, contrary to $h=0$.
+\end{proof}
+
+\subsection{The only ambiguity is a half-turn}
+For $h=\tau=1$ the two signs in \eqref{eq:member} give disjoint
+column conditions where $w\ne0$. Indeed their difference would
+express $2\sigma\cP O'$ in the span of $M$, contrary to
+Lemma~\ref{lem:ranks}(2). Each sign holds on a relatively closed
+set, so the sign is constant on a connected interval avoiding
+$w=0$. As in \eqref{eq:const}, the data $\zeta$ are constant there.
+
+\begin{proposition}\label{prop:simple}
+For each input and interval, Construction~\ref{con:eq} has either
+no projective solution or exactly two simple ones. In the latter
+case after normalization $h=\tau=1$ the solutions are real, have
+the same $P,z$, and are exchanged by
+\begin{equation}\label{eq:invol}
+ (x,\tau,c,w)\longmapsto (x,\tau,-c,-w).
+\end{equation}
+The input is nonzero almost everywhere and cannot be essentially
+countably valued on any subinterval.
+\end{proposition}
+
+\begin{proof}
+We first compare the normalized solutions and then repeat the
+frequency comparison for their linearized equations.
+
+\step{Step 1. Comparison and reality}
+For two solutions take an open interval avoiding the isolated zeros
+of both $w$ coordinates. Lemma~\ref{lem:infty} permits normalization.
+Write $c+\ii w=\chi\ee^{\ii t}$ for either solution. In the Fourier
+polynomial $f=\ell P$ of \eqref{eq:f} the coefficients at $N,N-2$
+are fixed nonzero numbers times $\chi^N,\chi^{N-2}$, respectively.
+They come from the same term $\sigma E'$ for both signs.
+Lemma~\ref{lem:fourier}(2) shows that $\chi^2$ agrees for the two
+solutions. Both $N$ and $-N$ are even, so the coefficients at
+both extreme frequencies agree. The constant coefficients are both
+$\epsilon$.
+
+Since the two solutions have the same input $v$, their difference
+$(\Delta P,\Delta z)$ solves the linear equations for $P,z$ in
+\eqref{eq:chain}. Its observation $\Delta f=\ell\Delta P$ has
+zero constant term and only frequencies of modulus less than $N$.
+If $\Delta f\ne0$, Lemma~\ref{lem:fourier}(1) gives a highest
+frequency $j$ with $0<j<N$. The rational function
+\eqref{eq:rational} for this difference would then have value
+$D_j$ at infinity. Yet it represents the same $v^2$ and must
+coincide with the original rational function, whose value there
+is $D_N\ne D_j$. Hence $\Delta f=0$. Equations \eqref{eq:P}
+and $v\ne0$ almost everywhere give equality of $P,z$ on the
+subinterval, and linear uniqueness gives equality throughout.
+
+The conjugate solution has phase constant $1/\bar\chi$. Comparison
+gives real $P,z$ and $\chi^2=(1/\bar\chi)^2$, whence $\abs\chi=1$.
+Thus the clock and the uniquely determined data are real. On every
+interval avoiding $w=0$, \eqref{eq:member} now gives a genuine
+bounded edge. The involution \eqref{eq:invol} exchanges the signs
+and swaps the data groups. Hence the other solution always exists,
+also at the isolated zeros of $w$ by continuity. It is distinct
+after normalization. By \eqref{eq:second}, $\mathcal U$ is
+nonconstant on each such interval. Each of its level sets on a
+bounded arc is finite away from poles, so $v^2$ cannot take only
+countably many values almost everywhere on any subinterval.
+Nonvanishing of $v,z$ almost everywhere follows from
+Lemma~\ref{lem:fourier}.
+
+\step{Step 2. Simplicity}
+Subtract scalar variations to arrange $\delta h=\delta\tau=0$.
+The linearized circle equation and the clock dynamics give
+$(\delta c,\delta w)=(-w,c)\delta\theta$ for a complex constant
+$\delta\theta$. Work on an open subinterval with $w\ne0$ and a
+fixed nonzero minor of $M$. At each point some equation of the
+other sign is nonzero. The linearizations of the products in
+Construction~\ref{con:eq} therefore imply the linearizations of
+the active equations. Solving for the data on the chosen row
+minor and differentiating the column membership gives
+\begin{equation}\label{eq:var}
+ \delta P=(G_\pm'+M'\zeta)\delta\theta+M\delta\zeta .
+\end{equation}
+More explicitly, the chosen rows define $\delta\zeta$ uniquely.
+On every remaining row the residual times the chosen nonzero minor
+is, up to sign, the linearized enlarged minor in the first wedge of
+\eqref{eq:wedge}. This gives \eqref{eq:var} on all rows.
+The phase derivatives themselves satisfy the first $d-1$ equations
+in row coordinates. As \eqref{eq:const} holds also with
+$\delta\zeta$ in place of $\zeta$, the variation of the data is
+constant.
+
+Now $\delta f=\ell\delta P$ has zero constant term. If
+$\delta\theta\ne0$, its two coefficients at $N,j=N-2$ are
+$\ii N F_N\delta\theta$ and $\ii j F_j\delta\theta$, with the
+coefficient at $N-1$ zero. Their ratio differs by a factor $j/N$
+from the required ratio in \eqref{eq:second}. This contradicts
+the fact that $(\delta P,\delta z)$ evolves with the very same input.
+Thus $\delta\theta=0$. Any nonzero $\delta f$ now has smaller
+frequencies and is excluded as in Step~1. Then $\delta P=\delta z=0$,
+first on the subinterval and then everywhere. This proves simplicity
+even for singular edge equations $F$.
+\end{proof}
+
+\subsection{Paths, contacts and periods}\label{sec:cycles}
+Consider a nonzero normalized projective motion. Its real phase is
+$\theta=t+\phi$. We call $\theta\in\pi\Z$ a contact. On each open
+arc between contacts, including partial arcs, the data satisfy
+\eqref{eq:member}. At a contact with $\theta=0\bmod 2\pi$, the
+only data retained by $P$ are the first $k$ coordinates $a$ of
+$\zeta$, and they are determined uniquely by $P$, by
+Lemma~\ref{lem:ranks}(1). At $\pi\bmod 2\pi$ the last $k$
+coordinates $b$ are retained. The two incident arcs therefore agree
+on the vertex retained at a contact. Since the stored parameters of
+the two ends of every edge agree, $\rho$ is constant throughout,
+even on a short interval. It is also unchanged under
+\eqref{eq:invol}.
+
+On a complete upper half-turn the sign must be plus, since the other
+choice would give $\abs{\ell P}>\norm\ell_2$ somewhere by
+Lemma~\ref{lem:size}, contradicting \eqref{eq:quadrics}. On a
+complete lower half-turn the sign is minus. Hence the successive
+edges point from $a$ to $b$ on upper half-turns and from $b$ to $a$
+on lower ones. Starting at the first contact on the half-line gives
+an infinite path, whatever the initial phase.
+Figure~\ref{fig:transfer} shows the order of the two groups over
+three consecutive edges, starting at phase zero. At phase $\pi$
+the first group can change because the first $k$ columns of $M$
+vanish there. At phase $2\pi$ only the second group can change.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Stealth,x=3.45cm,y=0.8cm]
+\draw[->,semithick] (-.08,0)--(3.18,0) node[right] {$\theta$};
+\foreach \j/\anglevalue in {0/0,1/\pi,2/2\pi,3/3\pi}{
+ \draw (\j,.12)--(\j,-.12) node[below] {$\anglevalue$};
+ \draw[gray,dotted] (\j,-.77)--(\j,-2.9);
+}
+\foreach \j/\s in {0/+,1/-,2/+}{
+ \node at (\j+.5,.46) {$f_{\s}$};
+}
+\node[anchor=east] at (-.06,-1.28) {first group};
+\node[anchor=east] at (-.06,-2.43) {second group};
+\foreach \j/\a/\b in {0/0/1,1/2/1,2/2/3}{
+ \node (a\j) at (\j+.5,-1.28) {$a_{\a}$};
+ \node (b\j) at (\j+.5,-2.43) {$a_{\b}$};
+}
+\draw[semithick,->] (a0)--(b0);
+\draw[semithick,->] (b1)--(a1);
+\draw[semithick,->] (a2)--(b2);
+\draw[semithick,->] (b0)--(b1);
+\draw[semithick,->] (a1)--(a2);
+\end{tikzpicture}
+\caption{Vertical arrows give the edges. Horizontal arrows carry the shared vertex.}
+\label{fig:transfer}
+\end{figure}
+
+Conversely, start at phase zero with $h=\tau=1$. On each successive
+half-turn take the next edge of an infinite path, placing the source
+in the first group for upper half-turns and in the second for lower
+ones. With the indicated sign in \eqref{eq:f}, define
+\begin{equation}\label{eq:real}
+ P=\cP f,\qquad z=\sqrt{1-P\tp P},\qquad v=\cL f/z .
+\end{equation}
+Lemma~\ref{lem:size} and \eqref{eq:P} give the equations and
+admissible input on each open arc. At contacts the columns match by
+Lemma~\ref{lem:ranks}(1), and $z$ also matches since it is positive.
+The concatenated motion is locally absolutely continuous. The
+polynomial equations hold at contacts by continuity.
+
+If $v$ has period $t_0$, translating a half-line solution by
+$t_0$ gives another solution for the same input. By
+Proposition~\ref{prop:simple} the normalized $P,z$ agree and the
+phase changes by $0$ or $\pi$ modulo $2\pi$. Thus $t_0=l\pi$ with
+$l\ge1$. The vertex read at a contact agrees with the one $l$
+contacts later. Indeed the phase exchange interchanges the two
+data groups and leaves the vertex represented at the endpoint
+unchanged. This gives a cycle of length $l$. Conversely, repeating
+a cycle gives an input of period $l\pi$ in \eqref{eq:real}. For even $l$ the phase and both groups repeat after the cycle.
+For odd $l$ the group order is reversed and the sign changes.
+Using the exchange $S_-$ of Construction~\ref{con:eq}, we have
+\[
+ f_-(\theta+\pi,S_-\zeta)=f_+(\theta,\zeta),\qquad
+ f_+(\theta+\pi,S_-\zeta)=f_-(\theta,\zeta).
+\]
+Thus $f$ and its derivatives, hence also the quotient in
+\eqref{eq:real}, repeat on the open arcs in either case.

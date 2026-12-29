@@ -1,0 +1,120 @@
+\section{A direct realization by finitely many matrices}\label{sec:finite}
+We first show how to pass from the compact relation to ordinary
+differential equations when several controls are available. This gives
+a shorter proof of the general decision result and explains the role
+of intermediate hull values in the two-matrix construction.
+
+\begin{proposition}\label{prop:finite}
+Given \eqref{eq:F} of degree at most two, there is an effective
+rational affine list with symmetric part $-\Pi$ for a fixed orthogonal
+projection, such that at $s\in I^p$ UES fails exactly when there is
+an infinite path of parameter $s$. Every listed transition of positive
+duration is a strict Euclidean contraction. A periodic hull law failing
+exponential decay exists exactly when there is a cycle of parameter $s$.
+\end{proposition}
+
+\begin{proof}
+We specify $K,C$ in \eqref{eq:damping} and set $D=0$. First we
+construct rows that read coordinates and switch which coordinates
+may move. We then use bounded controls to impose the edge constraints
+at successive half-turns.
+
+\step{Step 1. Rotations and outputs}
+Use coordinates $h,c,w$ and $2k$ pairs $(r_i,d_i)$, with
+\[
+ \dot h=0,\qquad \dot c=-w,\quad \dot w=c,\qquad
+ \dot r_i=-v_i d_i,\quad \dot d_i=v_i r_i.
+\]
+Group the first components into columns
+$U=(r_1,\ldots,r_k)\tp$ and $V=(r_{k+1},\ldots,r_{2k})\tp$.
+For each coordinate $x_j$ other than $h$, use a control $u_j$,
+and include in $Cx=0$ the rows
+\begin{equation}\label{eq:read}
+ x_j=u_j h,\qquad u_c c+u_w w=h,\qquad
+ u_{r_i}r_i+u_{d_i}d_i=h .
+\end{equation}
+Require also $r_i=r_{k+i}=s_i h$ for $1\le i\le p$.
+If $h=0$, \eqref{eq:read} gives the zero solution. Otherwise
+normalize $h=1$. Then $c^2+w^2=r_i^2+d_i^2=1$ everywhere by
+continuity, so $(c,w)=(\cos(t+\phi),\sin(t+\phi))$.
+
+Write $v_i=v_i^+-v_i^-$ for nonnegative controls. Use nonnegative
+$b_i^\pm$ and the rows
+\[
+ b_i^\pm h=\epsilon_i v_i^\pm w,\qquad
+ \epsilon_i=1\ (i\le k),\quad \epsilon_i=-1\ (i>k).
+\]
+Thus $V$ is constant on each closed upper half-turn, since both
+speeds vanish almost everywhere where $w>0$. Likewise $U$ is
+constant on each closed lower half-turn.
+
+\step{Step 2. Tests at the endpoints}
+For each component $F_j$ form $L_j^+$ from $F_j(U,V)$ by replacing
+$1$ by $h$, linear terms by their coordinate expressions and
+$r_i r_l$ by $u_{r_i}r_l$. Use $F_j(V,U)$ for $L_j^-$. With signed
+controls $a_j^\pm$ impose
+\begin{equation}\label{eq:gate}
+ L_j^+=a_j^+(h-c),\qquad L_j^-=a_j^-(h+c).
+\end{equation}
+Take as control polytope the box of absolute bounds
+$B_0=\max(3,2\max_j\sum\abs{\operatorname{coeff} F_j})$,
+respecting every specified nonnegativity condition and using zero
+for an empty maximum. All equations are linear in the state with
+affine control coefficients. Hence the vertices give the required
+finite list.
+
+After normalization, \eqref{eq:gate} gives
+$\abs{F_j(U,V)}\le B_0(1-c)$ and $\abs{F_j(V,U)}\le B_0(1+c)$
+almost everywhere. These continuous inequalities hold everywhere.
+Consequently $F(U,V)=0$ when $c=1$, and $F(V,U)=0$ when $c=-1$.
+There is no evaluation of a measurable control at an isolated time.
+The constant block in each half-turn carries the destination to the
+next source. Starting at the first $c=1$ therefore gives an infinite
+path from any nonzero lossless half-line solution.
+
+\step{Step 3. Realizing a path}
+Start at $c=1$ with $(U,V)=(a_0,a_1)$ for a path $(a_j)$.
+At $c=-1$ require $(V,U)=(a_1,a_2)$ and continue alternately.
+Represent a scalar $r$ by $(\cos\psi,\sin\psi)$ with
+$\psi=\arccos r\in[0,\pi]$. In each half-turn of length $\pi$,
+the phase advances at unit speed. Hold the data angles fixed during
+the first and last thirds and interpolate the changing data angles
+linearly during the middle third. Their speeds have absolute value
+at most three. The unchanged parameter coordinates
+satisfy their rows throughout. The coordinate controls and the
+nonnegative speed parts satisfy Step~1, with $b_i^\pm$ given by
+the equations there.
+
+On the upper half-turn, $F(U,V)=0$ throughout the first third
+starting at $c=1$, and $F(V,U)=0$ throughout the last third
+ending at $c=-1$. Outside the first third $1-c\ge1/2$, and
+outside the last third $1+c\ge1/2$. The roles reverse on the
+lower half-turn. Thus every nonzero numerator in \eqref{eq:gate}
+has denominator at least $1/2$.
+Set $a_j^\pm$ equal to the quotient then and to zero for a zero
+numerator.
+All controls are admissible. By Lemma~\ref{lem:contact} and
+\eqref{eq:output}, existence of the path is equivalent to failure
+of UES.
+
+\step{Step 4. Strictness and periods}
+On a positive interval $u_c=\cos(t+\phi)$ almost everywhere for
+a nonzero lossless solution. This is impossible for a countably
+valued control, in particular for vertex controls. A non-strict
+transition would preserve the norm of a unit vector, giving just
+such a solution. For a periodic hull law failing decay, take periodic
+control representatives and a real lossless motion as in
+Section~\ref{sec:growth}. By \eqref{eq:read} the normalized state
+is periodic. Its period is a multiple of $2\pi$ and the successive
+vertices give a cycle. Conversely a cycle repeated twice restores
+the order of the blocks. The interpolation and all control choices
+can then be repeated periodically.
+\end{proof}
+
+Applying Proposition~\ref{prop:finite} to $K_*$ with
+\eqref{eq:nocycle} proves the three completeness statements for finite
+lists by \eqref{eq:dyad}. It also proves sufficiency for the two
+parameter-set classifications without the two-matrix restriction.
+The number of independent controls in \eqref{eq:read} grows with
+the vertex dimension. For two matrices the hull is a segment, so
+we must recover all these data from one measurable scalar function.

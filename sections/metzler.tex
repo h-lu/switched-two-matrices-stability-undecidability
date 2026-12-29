@@ -1,0 +1,173 @@
+\section{A strictly Metzler pair}\label{sec:metzler}
+We return to the one-column construction before the additions of
+Section~\ref{sec:lie}. We will realize its transitions as quotients
+of positive transitions. A constant coordinate in the undamped
+equations supplies a scalar summand in a limiting system, and
+the complement of that summand is uniformly exponentially stable.
+
+\subsection{A polytope for the stable complement}
+The following lemma preserves the number of generators. Its
+two-sided estimate applies separately to every measurable choice
+of convex coefficients.
+
+\begin{lemma}\label{lem:positive}
+Let $H_i(\xi,s)$ be real matrices with rational polynomial entries
+on $I\times I^p$, where $i$ ranges over a finite list. Assume
+\begin{equation}\label{eq:limit}
+ H_i(0,s)=0\oplus D_i
+\end{equation}
+with a scalar zero summand and a fixed UES list $(D_i)$ of positive
+order. One can effectively choose a rational $0<\xi\le1$, rational
+matrices $P,R$ with $PR=\Id$, and strictly Metzler $G_i(s)$ such
+that $P G_i(s)=H_i(\xi,s)P$. For the transitions $U,V$ of $G,H$
+under the same simplex coefficients,
+\begin{equation}\label{eq:two}
+ PU=VP,\qquad \norm U_1\le\norm V_1\norm P_1,\qquad
+ \norm V_1\le\norm P_1\norm R_1\norm U_1 .
+\end{equation}
+Parameter changes of $G_i$ equal the corresponding changes of $H_i$
+multiplied by $R$ on the left and $P$ on the right.
+\end{lemma}
+
+\begin{proof}
+We first obtain a rational polytope on which the $D_i$ point strictly
+inward. Take $a>0$ strictly below a common decay rate and let
+$N(x)=\sup_{t,\sigma}\ee^{at}\norm{\Phi^D_\sigma(t)x}_2$.
+This is a norm and $N(\ee^{tD_i}x)\le\ee^{-at}N(x)$ by
+concatenation. For any dual unit row $q$ supporting the unit ball
+at $x$, so $N(x)=qx=1$, we have $qD_i x\le-a$ by taking the
+right derivative of $q\ee^{tD_i}x\le\ee^{-at}$ at zero.
+
+Take centrally symmetric full-dimensional rational polytopes tending
+in Hausdorff distance to this ball, by finite nets and rational
+approximations of their points and negatives. Eventually at every
+vertex $v_j$ of such a polytope every nonzero supporting row $q$
+satisfies $qD_i v_j<0$. Otherwise choose a subsequence with the
+same $i$, with the vertices converging and the supporting rows
+normalized to dual norm one also converging. In the limit the rows
+still support at the limiting point by Hausdorff convergence,
+contradicting the bound $-a$.
+
+Write $v_1,\ldots,v_l$ for the vertices of one such polytope.
+For every $i,j$ there are strictly positive rational coefficients
+satisfying
+\begin{equation}\label{eq:poly}
+ D_i v_j=\sum_{u\ne j} a_{iju}(v_u-v_j).
+\end{equation}
+Indeed the cone of the differences has interior by full dimension.
+It is closed, since each element is a nonnegative combination of
+an independent subset by elimination of dependences, and there are
+finitely many subsets. A nonzero row nonpositive on this cone
+supports the polytope at $v_j$. By separation and the strict
+inequality, $D_i v_j$ lies in the interior of the cone. Subtracting
+a sufficiently small positive multiple of the sum of the differences
+preserves membership. This gives positive real coefficients in
+\eqref{eq:poly}, and a rational solution follows by rational
+elimination of the linear equations and approximation in the free
+variables. Thus enumeration of finite rational point sets and
+positive rational coefficients satisfying \eqref{eq:poly} with
+full affine span terminates. Computing the norm $N$ is unnecessary.
+
+Use $p_j=(1,v_j\tp)\tp$ as columns of $P$ and take any rational
+right inverse $R$, possible by the affine span. In column $j$ of
+$G_i^0$ put $a_{iju}$ at row $u\ne j$ and choose the diagonal
+to give column sum zero. Equation \eqref{eq:poly} gives
+$P G_i^0=(0\oplus D_i)P$. Set
+\begin{equation}\label{eq:lift}
+ G_i(s)=G_i^0+R\big(H_i(\xi,s)-H_i(0,s)\big)P .
+\end{equation}
+All off-diagonal entries remain positive for a common sufficiently
+small rational $\xi>0$. One can find it by bounding the perturbation
+by $\xi$ times sums of absolute polynomial coefficients. The identity
+$PR=\Id$ now gives the required intertwining and parameter dependence.
+
+By uniqueness of linear evolution, $PU=VP$ for all the stated laws.
+Every $U$ is entrywise nonnegative, since a scalar shift makes all
+the generators entrywise nonnegative and the ordered integral series
+then has nonnegative terms. The first row of $P$ is all ones, so
+the column sums of $U$ are the first coordinates of $Vp_j$. Their
+maximum is $\norm U_1$. This proves the first norm estimate in
+\eqref{eq:two}, and $V=PUR$ proves the other.
+\end{proof}
+
+\subsection{The limiting system and the decision reduction}
+To apply the lemma, retain the parameter $\xi$ of \eqref{eq:couple}
+and \eqref{eq:outputcouple}. Multiply the column of the entire
+output array at the distinguished coordinate $\alpha$ of $T_X$ by
+$\xi$, and retain the negative transpose in the generator. Call the
+resulting vertices $H_0(\xi,s),H_1(\xi,s)$. For $\xi>0$ this changes
+the zero-output problem only by replacing $T_X$ by the tensor with
+its distinguished coordinate multiplied by $\xi$. Indeed this
+invertible scaling commutes with $K(v)$ by Theorem~\ref{thm:scalar}(1)
+and the extra dynamics \eqref{eq:couple} do not use $T_X$ directly.
+The energy identity still holds, since all output couplings stay
+within groups.
+
+At $\xi=0$ that coordinate splits off as the scalar zero summand
+in \eqref{eq:limit}.
+The complement is independent of $s$, since all $\kappa_i=1$.
+To show it is UES suppose it had a nonzero lossless trajectory.
+The $X$ tensor has zero distinguished component, hence is zero by
+Theorem~\ref{thm:scalar}. Thus $P_X=z_X=0$. If any other tensor
+is nonzero, the comparison in \eqref{eq:scale}--\eqref{eq:match}
+still applies with $\alpha=0$ and $\xi=0$. The first identity
+of \eqref{eq:match} gives $\beta_i=0$ for every $i$, and then
+$\gamma_i=0$ from \eqref{eq:scale}. This is impossible. With all
+tensors zero all coordinates vanish by \eqref{eq:outputcouple}.
+Lemma~\ref{lem:contact} proves UES of the complement.
+
+Lemma~\ref{lem:positive} now applies. The coefficients of the two
+vertices in $s$ remain rational affine, and $G_0$ is constant.
+The rank of $G_1(s)-G_1(s')$ is at most one by \eqref{eq:lift}.
+By \eqref{eq:two} the two systems have the same exponent and the
+same boundedness and periodic decay properties. A trajectory of $H$ bounded away
+from zero with initial vector $x$ lifts to one of $G$ starting
+at $Rx$, since $P U R x=Vx$. Constant matrices in the hull are
+Hurwitz, uniformly by compactness. These conclusions concern
+ordinary strictly Metzler matrices in their physical coordinates.
+Their rank-one parameter changes can involve many entries.
+
+\begin{proof}[Proof of Theorems~\ref{thm:decision} and~\ref{thm:regions}]
+The upper bounds and necessity were proved in
+Section~\ref{sec:growth}. For each $p$ the program enumerating
+$I^p\setminus K_*$ in Section~\ref{sec:relation} is fixed.
+Apply Proposition~\ref{prop:graph} to its index and include
+\eqref{eq:nocycle}. Use the polynomial relation
+\eqref{eq:F} so obtained.
+
+\step{Theorem~\ref{thm:decision}}
+For $p=1$ use \eqref{eq:couple} with $\xi=1$ and
+Proposition~\ref{prop:lie}. By Proposition~\ref{prop:dynamics}
+there is UES exactly off $K_*$, and there is no periodic hull
+obstruction at any parameter. On $K_*$ the exponent is zero and
+Lemma~\ref{lem:contact} supplies the listed trajectory. The diagonal
+metric has weights between $1/2$ and one, so the bounds hold also
+in Euclidean norm up to a fixed factor. Equation \eqref{eq:dyad}
+gives c.e.-hardness of strict negativity and co-c.e.-hardness of
+both equality and nonnegativity. All entries except the specified
+one are fixed. In particular the order does not encode the program.
+
+\step{Theorem~\ref{thm:regions} (1)}
+Use the same construction with $p$ groups $Y_i$. Its only
+changing entries are $-(1+s_i)/2$ before reparametrization.
+Given the index $e$ of a program enumerating $I^p\setminus K$,
+we have $K=K_e$. We compute $F_e$ from $e$ alone and substitute
+$F_e(s)$ for $s$ throughout the pair. By \eqref{eq:slab} this gives
+\eqref{eq:target} for $K_e$ with the same order, the same number
+of varying entries and the asserted metric and Lie properties.
+
+\parthead{2}
+Use \eqref{eq:ranktwo} with Proposition~\ref{prop:lie}, followed
+by the same substitution. The common Euclidean dissipation and
+rank bound persist, as do the dynamical conclusions by
+Proposition~\ref{prop:dynamics}.
+
+\parthead{3}
+Use the strictly Metzler lift just proved for $K_*$, then apply
+the same substitution. The constants in \eqref{eq:two} are
+independent of $s$, so boundedness is uniform. In all three cases
+the absence of cycles gives exponential decay for every periodic
+hull law, and UES holds on the complement of the prescribed
+effectively closed set. All fixed matrices and substitutions are
+produced by terminating rational procedures.
+\end{proof}

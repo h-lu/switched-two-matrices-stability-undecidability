@@ -1,0 +1,150 @@
+\section{Full Lie generation with the same two modes}\label{sec:lie}
+The tensor representation has many coordinates. We next ensure that
+the final dissipative generators have no common proper invariant
+subspace, even over $\C$. We change only the damped part and its
+couplings. The undamped motions and all the parameter entries just
+constructed will remain the same.
+
+\begin{proposition}\label{prop:lie}
+Both pairs of Section~\ref{sec:pairs} can be chosen to generate
+$\gl_n(\R)$ as a real matrix Lie algebra at every $s\in I^p$,
+preserving their conclusions, including Proposition~\ref{prop:dynamics}.
+The construction is rational and effective.
+\end{proposition}
+
+\begin{proof}
+We separate the fixed outputs by rotations on new damped planes.
+We then use commutators first within a group and finally between
+groups.
+
+\step{Step 1. The fixed rows and the new planes}
+Use one group for the Euclidean construction, and the groups $X,Y_i$
+for the one-column construction. In group $g$ denote the undamped
+space by $U_g$, the rows of the fixed output by $C_g$, and the
+undamped skew matrix at $v=0$ by $K_{0g}$. At that vertex there
+are no cross couplings between groups and all rows in
+\eqref{eq:ranktwo} vanish. We have
+\begin{equation}\label{eq:obs}
+ \Span\{\text{rows of }C_g K_{0g}^j:j\ge0\}=U_g^*.
+\end{equation}
+Otherwise the exponential series applied to a nonzero vector in the
+common kernel would give a motion with zero output at constant
+$v=0$, extending it by zero in all other groups. This contradicts
+Proposition~\ref{prop:dynamics}.
+
+In the Euclidean case keep the damped space $E_g$ for the variable
+rows \eqref{eq:ranktwo} with their negative transpose. In every
+group without such rows introduce one uncoupled damped coordinate
+as $E_g$. All dampings here are $-\Id$. We replace the original
+damped coordinates for $C_g$ by a space $Z_g$ of at least three
+planes. Fix a unit coordinate row $e_g$ on $E_g$. On each plane
+use two coupling rows
+\[
+ e_g,\quad r_j\qquad\text{from }U_g\oplus E_g,
+\]
+extended by zeros as necessary. Choose the $r_j$ to span
+$\op{row}(C_g)\oplus E_g^*$, using small positive rational multiples
+of the defining rows and coordinate rows, and zeros for padding.
+Require $\norm{r_j}_2\le1/2$. Use the same coupling and its negative
+transpose at both vertices. Give $Z_g$ damping $-\Id$, zero skew at
+vertex zero and a separate rotation on each plane at vertex one
+(the endpoint $v=1/2$). All new coordinates have the weight of
+their group. On a lossless trajectory $E_g$ and $Z_g$ vanish, so
+their equations impose exactly the old output conditions. The same
+energy test and the same two criteria apply.
+
+For the Lie calculation only, pass to orthonormal coordinates at
+fixed $s$ by multiplying each group by the square root of its weight.
+All internal entries are unchanged. Put $U=\bigoplus_g(U_g\oplus E_g)$,
+$Z=\bigoplus_g Z_g$. The difference of the two full generators is
+\[
+ \mathcal D=G_1-G_0=H(s)\oplus D_Z
+\]
+on $U\oplus Z$, with $H(s)$ skew-symmetric. Choose a common integer
+$B\ge1$ bounding $\norm{H(s)}_2$ over the cube. This is effective by
+the entry bounds and weights in $[1/2,1]$. Number all planes across
+all groups by distinct positive integers $j$ and set the $j$th
+block of $D_Z$ equal to $\omega_j J$ with $\omega_j=10Bj$.
+The basis change is used only in the proof.
+
+\step{Step 2. Separation by commutators}
+Work in the complexification of the generated Lie algebra.
+For columns $a,b$ use $a\wedge b=ab\tp-ba\tp$ in this proof.
+With $f_j,g_j$ the ordered unit columns of plane $j$, put
+$u_j^\pm=f_j\mp\ii g_j$ and $x_j^\pm=e_g\tp\pm\ii r_j\tp$
+in its group. The contribution of that plane to the skew coupling
+in $G_0$ is
+\begin{equation}\label{eq:lie}
+ \tfrac12\big(u_j^+\wedge x_j^+ + u_j^-\wedge x_j^-\big).
+\end{equation}
+Since $\mathcal D$ is skew-symmetric,
+\[
+ [\mathcal D,a\wedge b]=(\mathcal D a)\wedge b+
+                   a\wedge(\mathcal D b).
+\]
+The operator $\ad_{\mathcal D}=[\mathcal D,\,\cdot\,]$ is
+diagonalizable over $\C$, by diagonalizing $\mathcal D$.
+Measure its imaginary eigenvalues in units of $\ii$. The two
+terms in \eqref{eq:lie} lie in the spectral bands
+$\pm\omega_j+[-B,B]$, because $u_j^\pm$ have eigenvalues
+$\pm\ii\omega_j$ and $x_j^\pm$ belong to $U_\C$.
+The $U,U$ block of $G_0$ has frequencies in $[-2B,2B]$ and
+the $Z,Z$ block is scalar. The indicated bands are pairwise
+disjoint and miss $[-2B,2B]$. Interpolate a polynomial on the
+finite spectrum equal to one in the chosen band and zero off it.
+Applying this polynomial in $\ad_{\mathcal D}$ to $G_0$ shows that
+each term of \eqref{eq:lie} belongs separately to the Lie algebra.
+
+\step{Step 3. Matrix units inside one group}
+Take two distinct planes $j,l$ in the same group. For any signs,
+$\Re((x_j^\pm)\tp x_l^\pm)\ge1-\norm{r_j}_2\norm{r_l}_2\ge3/4$,
+with the signs chosen independently. The two $u$ columns are
+orthogonal to one another and to $U$ for the bilinear transpose.
+Thus the bracket of the separated terms is a nonzero scalar times
+$u_j^\pm\wedge u_l^\pm$. Taking linear combinations gives every
+elementary skew between distinct planes. Bracketing two with a
+common coordinate in another plane gives the internal skew on each
+plane. We obtain the entire skew algebra on each $Z_g$ separately.
+
+Summing \eqref{eq:lie} within this group gives its original
+coupling, with row array say $R_g$. Commutation with skews on $Z_g$
+replaces this array by their left products with $R_g$, with the
+negative transpose in the other block. Products of elementary skews
+span all matrices on $Z_g$. In matrix units,
+$(E_{ij}-E_{ji})(E_{jl}-E_{lj})=E_{il}$ for distinct indices,
+and further products give diagonal units. Thus every row of
+$\op{row}(C_g)\oplus E_g^*$ is available in any single plane
+coordinate. In particular we have all skews between $Z_g$ and
+$E_g$, hence on $Y'_g=Z_g\oplus E_g$, and the skews coupling
+each row of $C_g$ to each coordinate of $Y'_g$.
+
+Subtracting the original couplings from $G_0$ gives the direct sum
+of $K_{0g}\oplus(-\Id_{Y'_g})$ over the groups. Denote this matrix
+by $T_0$. On a block from $Y'_g$ to $U_g$ the commutator with $T_0$
+acts by $M\mapsto K_{0g}M+M$, and on the reverse block by
+$N\mapsto-N-NK_{0g}$. The spectra have real parts $1$ and $-1$.
+Polynomial interpolation therefore separates the two directions of
+each coupling. Further commutators and linear combinations supply
+the rows $C_g K_{0g}^j$ and their transposes, since $K_{0g}$ is
+skew. By \eqref{eq:obs} this gives every matrix unit in both mixed
+blocks. Their brackets yield all off-diagonal units and all diagonal
+differences in the group, independently of the other groups.
+
+\step{Step 4. Connecting the groups}
+For one group only the trace direction remains. For several groups
+the internal blocks of $\mathcal D$ are traceless, so we may first
+subtract all of them. What remains consists of one link between
+$z_X$ and $(R_i)_1$ for each $i$, with both directions nonzero.
+Use a traceless diagonal supported in $Y_i$, with value $1$ at
+$(R_i)_1$ and $-1$ at another coordinate there. The first and
+second commutators with it isolate the difference and sum of the two
+directed terms of that link, respectively. The local units now give
+every directed unit across the link, and brackets through $X$ give
+the units between different $Y_i$. Brackets of opposite units
+give the remaining traceless diagonals.
+
+In both cases $G_0$ has nonzero trace from damping. Thus the
+complexified Lie algebra is the full matrix algebra. Equality of
+dimensions proves the real assertion. The construction adds no
+parameter dependence to either generator.
+\end{proof}

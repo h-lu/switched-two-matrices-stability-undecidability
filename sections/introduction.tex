@@ -1,0 +1,292 @@
+\section{Introduction}
+Given finitely many rational matrices, can one decide whether all
+solutions of the associated switched differential equation decay at
+a uniform exponential rate? One can establish uniform decay by finding
+a time at which every transition contracts by a common factor.
+A period map of spectral radius greater than one certifies positive
+maximal growth. These two tests leave a third possibility. Every periodic law may
+give exponential decay while the maximal growth rate is zero
+\cite[Theorem~3]{Morris}. We prove that distinguishing this case
+from uniform exponential decay is undecidable even for a pair.
+
+Let $\cA=(A_1,\ldots,A_m)$ be a nonempty list of real $n\times n$
+matrices. We consider
+\begin{equation}\label{eq:model}
+ \dot x(t)=A_{\sigma(t)}x(t),\qquad
+ \sigma\colon[0,\infty)\longrightarrow\{1,\ldots,m\}\quad\text{measurable}.
+\end{equation}
+Write $\Phi_\sigma(t,s)$ for the transition from $s$ to $t$,
+and $\Phi_\sigma(t)=\Phi_\sigma(t,0)$. Uniform exponential stability
+(UES) means that there exist $C,\eta>0$ such that
+$\norm{\Phi_\sigma(t)}\le C\ee^{-\eta t}$ for all $\sigma$ and
+all $t\ge0$. Equivalently the maximal Lyapunov exponent
+\begin{equation}\label{eq:lambda}
+ \lambda(\cA)=\lim_{T\to\infty} T^{-1}\log M_{\cA}(T),
+ \qquad M_{\cA}(T)=\sup_\sigma\norm{\Phi_\sigma(T)},
+\end{equation}
+is strictly negative. We also consider measurable matrix functions on
+$[0,\infty)$ taking values in $\conv\{A_1,\ldots,A_m\}$.
+We call these \emph{hull laws}. A \emph{listed law} takes values in
+the list itself. Equation~\eqref{eq:model} allows arbitrary holding
+times and arbitrary measurable switching. No resets, sampling schedule or state constraints are imposed.
+
+We call a set of finite inputs computably enumerable (c.e.) if an algorithm
+halts exactly on its members. We use computable many-one reductions,
+so completeness means membership in the class and that every problem in
+the class reduces to the stated one. We write co-c.e.\ for the
+complements of c.e.\ sets. Inputs use ordinary binary descriptions of rational numbers.
+Uniform computability of a real quantity means that one algorithm gives
+a rational approximation with error at most $2^{-k}$ from the input
+and any requested $k\in\N$.
+
+\begin{mainthm}\label{thm:decision}
+For finite lists of rational matrices the exponent $\lambda$ is a
+uniformly computable real. UES is c.e.-complete. Each of $\lambda=0$
+and $\lambda\ge0$ is co-c.e.-complete.
+
+These three completeness assertions hold on a single fixed affine
+line of pairs $(G_0,G_1(s))$ of fixed order, with only a dyadic
+$s\in(0,1)$ as input. The only changing entry is one off-diagonal
+entry of $G_1(s)$, equal to $-(1+s)/2$. For each $s\in[0,1]$ the
+pair admits a common nonincreasing quadratic norm, and each
+periodic hull law gives exponential decay. At every parameter
+where UES fails, some locally piecewise constant listed law has a
+trajectory bounded away from zero.
+\end{mainthm}
+
+Thus two is the least number of matrices for undecidability. For one
+matrix, Jordan form gives UES exactly when the characteristic polynomial
+has no root $u+\ii v$ with $u\ge0$. The real and imaginary parts
+give a decidable polynomial test in $u,v$ as recalled in
+Section~\ref{sec:cert}. For any number of matrices a decision
+procedure promised a nonzero exponent can compute successive
+enclosures until one excludes zero. The assertion about periodic laws
+allows the decay constants to depend on the law.
+
+\subsection{Stability regions and rank}\label{sec:regions}
+To describe exactly how the zero exponent can occur, let $I=[0,1]$.
+For $p\ge1$ fix an effective binary coding of Turing machines with
+decidable syntax. Index the finite programs from zero in order of
+length and then lexicographically. Each starts on a blank tape. Of its delimited
+output records we keep those coding open boxes in $\R^p$ with
+rational endpoints. Delays, repetitions and silence are allowed.
+A set is \emph{effectively open} in $I^p$ if it is the intersection
+of $I^p$ with the union of the boxes printed by some program.
+Its complement $K$ in $I^p$ is \emph{effectively closed}.
+We specify $K$ by the finite index of such a program.
+
+In a rational affine family, every matrix entry is affine
+in $s\in I^p$ with rational coefficients. Write $\lambda(s)$ for the
+exponent of the list at fixed $s$. A strictly Metzler matrix has
+strictly positive entries off the diagonal.
+
+\begin{mainthm}\label{thm:regions}
+For each $p\ge1$, the sets $\{s\in I^p:\lambda(s)=0\}$ of rational
+affine families of finite lists are exactly the effectively closed
+sets. The UES regions are exactly the effectively open sets.
+
+Given $p$ and the index of a program enumerating $I^p\setminus K$,
+one can effectively construct a rational affine pair $(G_0,G_1(s))$
+with $G_0$ fixed, of order depending only on $p$, such that
+\begin{equation}\label{eq:target}
+ \lambda(s)\le0,\qquad \lambda(s)=0\ \Longleftrightarrow\ s\in K.
+\end{equation}
+Transitions are uniformly bounded over the cube. There is a $\delta>0$ such that every eigenvalue of every
+matrix in every fixed-parameter hull has real part at most $-\delta$. For each fixed parameter,
+every periodic hull law gives exponential decay. There are three
+choices of realization.
+\begin{enumerate}
+\item\label{it:entry} Exactly $p$ entries vary, all in one column.
+At each $s$ a positive definite diagonal matrix $Q(s)$
+defines a common nonincreasing norm $(x\tp Q(s)x)^{1/2}$ for the pair.
+\item\label{it:fixed} Both matrices have symmetric part $-\Pi$ for
+one fixed orthogonal projection $\Pi$. The difference $G_1(s)-G_1(s')$
+is skew-symmetric of rank at most two.
+\item\label{it:positive} Both matrices are strictly Metzler.
+The difference $G_1(s)-G_1(s')$ has rank at most one.
+\end{enumerate}
+In \textup{(\ref{it:entry})} and \textup{(\ref{it:fixed})} the matrices generate
+$\gl_n(\R)$ as a real Lie algebra at every parameter. In the indicated
+quadratic norm, Euclidean in \textup{(\ref{it:fixed})}, each countably valued hull
+law contracts strictly over every interval of positive length.
+In each version a single pair on the cube suffices, followed by
+restriction to a slab and rational affine rescaling of the first
+parameter.
+\end{mainthm}
+
+Strict contraction on every interval is compatible with a trajectory
+bounded away from zero. For instance, at $s\in K$ in
+Theorem~\ref{thm:regions}(1), every listed law contracts strictly.
+Yet $M_{\cA}(T)=1$ in the indicated quadratic norm for every $T>0$. We concatenate listed laws with summable errors
+along a constant-norm hull trajectory to obtain the witness in
+Theorem~\ref{thm:decision}.
+
+Parameters are held fixed along each trajectory unless switching
+between parameters is explicitly allowed. The reduction in
+Theorem~\ref{thm:decision} also works on a fixed line of strictly
+Metzler pairs, with the rank restriction of
+Theorem~\ref{thm:regions}(\ref{it:positive}). A zero set in \eqref{eq:target} can
+have interior. Other examples have positive measure and contain no
+computable point. The different rank bounds in
+Theorem~\ref{thm:regions}(1) and (2) reflect an obstruction that
+applies to arbitrary norms.
+
+\begin{mainthm}\label{thm:rank}
+Let $P$ be a nonempty compact polytope and let the list of real
+matrices $(A_1(s),\ldots,A_m(s))$ depend affinely on $s\in P$.
+Suppose that
+$\rank(A_j(s)-A_j(s'))\le1$ for all $j,s,s'$.
+Let $\Lambda$ be the exponent of the union of the lists over the
+vertices of $P$. Write $\lambda(s)$ for the exponent at fixed $s$. If
+$\lambda(s)=\Lambda$ at any relative interior point, then $\lambda=\Lambda$ on $P$. In particular, if
+$\Lambda\le0$, the zero set is a union of closed faces of $P$.
+Conversely every such union occurs for a finite list with a common
+nonincreasing norm over $P$, with rational affine entries when $P$
+is rational.
+\end{mainthm}
+
+A single nonincreasing norm on the entire family implies
+$\Lambda\le0$. Hence the rank bound in Theorem~\ref{thm:regions}(2)
+is sharp under this hypothesis. Even without a common norm, an affine
+description with fewer than $p$ varying scalar entries has a nonzero
+direction of constancy. It cannot have just one interior point as zero
+set. These rank and sparsity statements concern changes with the
+parameter. They impose no rank bound on $G_1(s)-G_0$. A different
+problem arises when the modes themselves have rank-one differences,
+as in the Metzler lists $A+bc_i\tp$ of Fornasini and Valcher
+\cite[Eq.~(2)]{FV}.
+
+\subsection{Relation to earlier results}
+Gurvits and Olshevsky \cite[Theorem~1 and \S III, Lemma~5]{GO}
+proved NP-hardness of testing UES even with nonpositive symmetric
+parts. Their block matrices have a dissipative subspace coupled to
+an undamped subspace. For two Hurwitz matrices with a common weak
+quadratic Lyapunov function, Balde, Jouan and Naciri
+\cite[Theorem~2]{BJN} characterized uniform asymptotic stability by
+observability for every measurable convexified input on the common
+kernel of the dissipation. We use a special case with identical
+dissipation in all modes and construct the undamped dynamics and
+the observation map together.
+
+For every fixed number of modes $m\ge3$, the preprint of
+Shevchenko, J.~Liu and X.~Liu \cite[Corollary~4.1]{SLL} proves
+undecidability of uniform boundedness of transitions at each fixed
+order $n\ge94$ and of $\lambda\le0$ with variable order.
+Both results hold even for Metzler matrices. Lemma~\ref{lem:closure}
+gives the same finite-time suprema for their piecewise constant laws
+and our measurable laws.
+
+Their construction associates to each discrete matrix $M_i$ a
+generator $T_i(x,y)=(-x,M_i x)$. Since $\ee^{tT_i}(0,y)=(0,y)$ for
+every $y$ and $t\ge0$, we have $\lambda\ge0$ on the entire image. Thus
+$\lambda\le0$ there means $\lambda=0$, equivalently that the
+discrete joint spectral radius is at most one
+\cite[Definition~3.1 and Theorem~3.3]{SLL}. Their reduction already
+implies undecidability of $\lambda=0$ at variable order.
+
+None of these systems has UES. The authors leave decidability of
+uniform asymptotic stability open \cite[Remark~4.2 and \S5]{SLL}.
+Replacing each generator $A$ by $A-\varepsilon\Id$ changes
+$\lambda$ to $\lambda-\varepsilon$. Shevchenko, J.~Liu and X.~Liu
+\cite[\S5]{SLL} show that no algorithm can choose a rational
+$\varepsilon>0$ on every input with $\varepsilon\le\lambda$ whenever
+$\lambda>0$. This also follows from computability of $\lambda$, since
+an approximation within $\varepsilon/3$ would then decide equality to zero.
+On the fixed line of Theorem~\ref{thm:decision} all transitions are
+bounded and the alternatives are $\lambda<0$ and $\lambda=0$.
+
+Protasov and Jungers \cite[Problem~1 and Theorems~3--4]{PJ}
+studied discretization with an error tolerance, with explicit estimates
+under a real spectrum hypothesis. A positive minimum dwell time permits
+other discretizations \cite[Theorem~5]{MP}. In \eqref{eq:model} the
+quantifier ranges over all signals. Choosing a single stabilizing law
+\cite[Theorems~A and~C]{LuO} and testing stability for all sufficiently
+small singular perturbations \cite[Appendix~A.7]{LuI}
+give different decision problems.
+
+Periodic stability for hull laws is especially relevant at zero.
+Morris \cite[Theorem~3 and pp.~11--12]{Morris} gave a counterexample
+with four modes in dimension four and asked about fewer modes and about
+Metzler matrices. Bochi and Morris \cite[Theorem~3.9]{BM} proved that
+periodic asymptotic stability implies UES in real dimensions at most
+three. Taking $K=I$ in Theorem~\ref{thm:regions}(3) gives a rational
+counterexample with two strictly Metzler matrices. Our construction
+uses large dimension.
+
+For discrete products, Blondel and Tsitsiklis
+\cite[Theorem~2]{BT} proved undecidability of boundedness and of the
+non-strict joint spectral radius test at one. Several recent
+preprints treat the strict test. Chen
+\cite[Theorem~1, Corollary~15 and p.~15]{Chen} encodes halting by
+joint spectral radius below one versus equality to one for nonnegative
+rational lists of variable length and order. This gives
+c.e.-completeness and precludes a total computable bound on the
+least length at which all products have maximum absolute row sum
+below one on stable inputs.
+The reduction in \cite[Theorem~1.2 and Remark~1.5]{Hex} gives
+bounded products with a fixed number of generators and variable
+order.
+
+Li \cite[Theorem~1 and pp.~14--16]{Li} gives a fixed affine pair
+of nonnegative matrices with a c.e.-complete strict test on positive
+dyadics up to $1/2$. Liu \cite[Theorem~1.2 and p.~4]{Liu} obtains
+a c.e.-complete test on dyadics in $(0,1]$ for a fixed affine
+pair of strictly positive matrices at each sufficiently large order.
+Both constructions have uniformly bounded products
+and every nonempty word is Schur stable. Li's symbolic outputs
+range over all effectively closed sets of sequences on a finite
+alphabet \cite[Lemma~7]{Li}. The real parameters of joint spectral
+radius one in \cite[Theorem~1]{Li} form
+$\{0\}\cup\{2^{-4^n}:n\in S\}$ for a prescribed co-c.e.\
+$S\subseteq\N\setminus\{0\}$. Theorem~\ref{thm:regions} realizes
+arbitrary effectively closed subsets of a real cube.
+In continuous time the durations in $\exp(t A_j)$ are free.
+Controlling products at selected durations alone would leave other
+trajectories uncontrolled. We reduce directly from computation.
+
+\subsection{Idea of the proof}
+From the index of a program printing open boxes we construct a
+compact directed relation with an infinite path exactly when the
+parameter belongs to none of the printed boxes. The estimate for UES must hold for every
+initial state. When the parameter belongs to an enumerated box, we must
+therefore exclude even paths starting in the middle of a computation
+on arbitrary real data.
+Recursive tests of shorter computations, with a matching reverse pass,
+allow us to prove this exclusion.
+
+When the norm is nonincreasing, failure of UES is equivalent
+to the existence of a nonzero hull trajectory of constant norm. In a first realization, several independent controls
+read and transfer the coordinates of successive edges. For two matrices
+there is only one scalar hull input. We represent an edge on a half-turn
+of a rotation by a trigonometric polynomial. Its derivatives at the
+endpoints record the two vertices. Along such an arc the square of the
+input agrees almost everywhere with a rational function of $\ee^{\ii t}$.
+Two Laurent coefficients at infinity determine the phase up to a
+half-turn. For a fixed input we prove uniqueness up to scaling and
+this phase ambiguity even over the complex numbers. We also exclude
+infinitesimal variations other than scaling. These two facts let us impose the
+polynomial equations by finitely many linear output rows on a tensor
+power. Finally an asymmetric coupling fixes the parameter through
+one column of one matrix.
+
+\step{Organization}
+Section~\ref{sec:growth} treats approximation and nondecay, and
+Section~\ref{sec:rank} proves Theorem~\ref{thm:rank}.
+Sections~\ref{sec:relation} and~\ref{sec:finite} give a proof of
+undecidability for finite lists independent of the reduction to two
+matrices. Sections~\ref{sec:pulses}--\ref{sec:tensors} construct the
+scalar-input realization. Sections~\ref{sec:pairs}--\ref{sec:metzler}
+give the pairs and complete the proofs of
+Theorems~\ref{thm:decision} and~\ref{thm:regions}.
+Section~\ref{sec:end} discusses consequences and limits.
+
+\step{Conventions and notation}
+The symmetric part is $(G+G\tp)/2$. Vectors are columns unless called
+rows. Operator norms are induced, with Euclidean norm the default.
+Transposes are bilinear also over $\C$. Time intervals have positive
+length, laws are identified almost everywhere, and solutions are
+locally absolutely continuous. Periods need not be minimal. Locally
+piecewise constant laws have only finitely many pieces on each bounded
+interval. We write $\N=\{0,1,\ldots\}$, $\Id$ for an identity matrix and
+$\One$ for a vector of ones. A family is uniformly Hurwitz when
+the spectral abscissae have a common strictly negative upper bound.

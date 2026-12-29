@@ -1,0 +1,267 @@
+\section{What finite transitions determine}\label{sec:growth}
+We first prove the computability assertion and the necessary conditions
+on parameter sets. We then identify the exact obstruction to UES for a
+system with a nonincreasing norm. This step relates the auxiliary convex
+controls in the construction to the listed laws in \eqref{eq:model}.
+
+\subsection{Closure on a finite time interval}
+Let $\cA$ be real and choose $B\ge1$ with $\norm{A_i}\le B$ for every
+$i$. For a hull law $A(t)$ the integral equation
+\[
+ \Phi(t)=\Id+\int_0^t A(u)\Phi(u)\,du
+\]
+has a unique solution. Indeed the ordered integrals of degree $j$ in
+the successive substitutions are bounded by $(Bt)^j/j!$, also giving
+uniqueness by iteration on differences. The inverse solves
+$\dot\Psi=-\Psi A$ with initial value $\Id$. Hence both norms are at
+most $\ee^{Bt}$. Concatenation gives submultiplicativity of
+$M=M_{\cA}$, and the bounds on the transition and its inverse give $\ee^{-Bt}\le M(t)\le\ee^{Bt}$. Dividing a long
+interval into blocks of length $T>0$ and a remainder gives
+\begin{equation}\label{eq:inf}
+ \lambda=\inf_{T>0}\frac{\log M(T)}T
+         =\inf_{N\in\N,\ N\ge1}\frac{\log M(N)}N .
+\end{equation}
+In particular the limit in \eqref{eq:lambda} exists. It is independent of the norm by norm
+equivalence. A single $M(T)<1$ gives UES by the same decomposition,
+and UES gives $M(N)<1$ for all large integers.
+
+We will need compactness of paths as well as approximation of their
+endpoints. We use measurable simplex coefficients for a hull law.
+Such coefficients exist even for a redundant list. A point in a
+polytope is in the convex hull of an affinely independent subset of
+the vertices, by eliminating affine dependences from a representation.
+We can take barycentric coordinates on the first closed simplex in a
+finite enumeration containing the point. This also preserves periodicity.
+
+\begin{lemma}\label{lem:closure}
+For $T>0$ the transition paths of the hull laws on $[0,T]$ form a
+compact set for uniform convergence. Their endpoints are the closure
+of the endpoints from piecewise constant listed laws. In the maximum
+absolute row sum norm let $P_k(T)$ be the largest norm of a product of
+$k$ factors $\Id+(T/k)A_i$. Then
+\begin{equation}\label{eq:euler}
+ \abs{M(T)-P_k(T)}\le\frac{\ee^{BT}B^2T^2}{2k}
+\end{equation}
+with $B$ chosen for this norm.
+\end{lemma}
+
+\begin{proof}
+The transition paths and the primitives starting at zero of all
+simplex coefficients are uniformly bounded and equi-Lipschitz.
+From any sequence we may thus extract a uniformly convergent
+subsequence in all components. Every interval average of the limiting
+primitive's derivative lies in the simplex. This holds almost everywhere
+for the derivative itself by differentiation. The coefficients converge
+against step functions by convergence of the primitives, hence against
+continuous tests by uniform approximation. Together with uniform
+convergence of the paths this gives the integral equation for the limit
+on each subinterval.
+
+On a cell of length $h=T/k$ the difference between the transition
+and $\Id+\int_{\rm cell}A$ has norm at most
+$\ee^{Bh}(Bh)^2/2$. Applying the listed matrices in succession for
+the fractions of the cell given by the average coefficients preserves
+the integral. The two transitions therefore differ by at most
+$\ee^{Bh}(Bh)^2$. Telescoping over the cells costs at most
+$k\ee^{BT}(Bh)^2$ at the endpoint. This proves density.
+
+For \eqref{eq:euler} only one approximation is needed. The norm of
+each first-order factor is at most $\ee^{Bh}$. The product of these
+factors for arbitrary cell averages is a convex combination of listed
+Euler products by multilinearity. Conversely any listed Euler product
+approximates the transition with the same successive constant modes.
+Telescoping the single approximation in both inequalities gives
+\eqref{eq:euler}.
+\end{proof}
+
+\subsection{Lower bounds from periodic laws}
+An upper bound from \eqref{eq:inf} is useful without knowing a
+convergence rate if we can also enumerate arbitrarily sharp lower
+bounds. Write $\rho$ for spectral radius. The periodic formula
+\eqref{eq:period} is a continuous-time counterpart of the
+Berger--Wang formula for products \cite[Theorem~1]{Breuillard}.
+
+It also follows from Chitour et al.\ \cite[Eq.~(3) and Theorem~1]{CDHMS}
+with identity jumps, zero minimum dwell time and the given finite
+list of flows. The exponent is finite by the exponential norm bound.
+One hold gives the spectral abscissa term, and a final switching
+instant includes the last hold of any finite word. Continuity in
+the durations permits positive rational times, and
+Lemma~\ref{lem:closure} gives the same exponent for measurable laws.
+We give a trace proof that also establishes boundedness on irreducible
+blocks of exponent zero.
+
+\begin{proposition}\label{prop:periodic}
+For every finite real list,
+\begin{equation}\label{eq:period}
+ \lambda=\sup_W \frac{\log \rho(W)}{T_W},\qquad
+ W=\ee^{t_l A_{i_l}}\cdots\ee^{t_1 A_{i_1}},\quad
+ T_W=\sum_{j=1}^l t_j,\quad l\ge1,\quad t_j\in\Q_{>0}.
+\end{equation}
+The exponent is the maximum of the diagonal exponents in any common
+upper block triangular form. On an irreducible list of exponent zero
+all transitions are bounded by a common constant.
+\end{proposition}
+
+\begin{proof}
+We prove the statement on blocks first, then a boundedness criterion
+on each irreducible block, and finally \eqref{eq:period}.
+
+\step{Step 1. Diagonal blocks}
+The blocks of a transition on the diagonal give the lower bound.
+If $a$ exceeds every diagonal exponent, all the diagonal transitions
+after subtracting $a\Id$ from each matrix are bounded uniformly on all
+intervals by \eqref{eq:inf}. Variation of constants expresses the full
+transition as a sum of ordered integrals with diagonal transitions
+between strictly upper block factors. For $b$ blocks a product with
+$b$ such insertions is zero. Terms with $j<b$ insertions are bounded
+by $C^{j+1}B_1^j t^j/j!$, where $C$ bounds the diagonal evolution
+and $B_1$ bounds the strictly upper part. Thus the shifted exponent
+is at most zero. Letting $a$ decrease proves the equality.
+
+\step{Step 2. Boundedness}
+Consider an irreducible list on $\R^r$, meaning it has no nonzero
+proper common invariant subspace. Let $\cS$ be all products of flows
+of nonnegative real durations, including $\Id$. Suppose that
+$\rho(Z)\le1$ for all $Z\in\cS$. The algebra $V=\Span_{\R}\cS$ acts
+irreducibly, since invariance under flows gives invariance under the
+generators by differentiation at zero.
+
+The pairing $(Z,W)\mapsto\tr(ZW)$ on $V$ is nondegenerate.
+If $\tr(ZW)=0$ for every $W\in V$, the traces of all positive powers
+of $ZW$ also vanish, since $W(ZW)^{j-1}\in V$. Thus $ZW$ is nilpotent
+by Newton's identities. If $Zu=v\ne0$, then $Vv=\R^r$ by
+irreducibility and $\Id\in V$. Some $W\in V$ has $Wv=u$, whence
+$ZWv=v$, a contradiction. Now choose a basis $W_j$ of $V$ from
+$\cS$. For every $Z\in\cS$, $\abs{\tr(ZW_j)}\le r$. Injectivity of
+the trace coordinates gives boundedness of $\cS$, also for hull
+transitions by Lemma~\ref{lem:closure}. At exponent zero the required
+spectral bounds hold by repetition of each product.
+
+\step{Step 3. Periodic approximation}
+Repetition also bounds each term of \eqref{eq:period} by $\lambda$.
+Subtract the supremum on the right of \eqref{eq:period} times $\Id$
+from each matrix. All products of the shifted flows have spectral
+radius at most one by continuity in their durations. By successive
+restriction and passage to quotients there is a common upper block
+triangular form with irreducible diagonal lists. The spectral bound
+passes to each diagonal product. Step~2 bounds all diagonal transitions
+and Step~1 gives shifted exponent at most zero.
+\end{proof}
+
+For rational input the supremum in \eqref{eq:period} can be approximated
+from below by a computable increasing sequence of rational bounds. Here is a version using only scalar strict comparisons.
+For any invertible $n\times n$ matrix $W$,
+\begin{equation}\label{eq:tr}
+ \rho(W)=\sup_{j\ge1}\left(\abs{\tr(W^j)}/n\right)^{1/j}.
+\end{equation}
+Indeed after division by $\rho(W)^j$, the trace is
+$\sum_{\nu} m_\nu \zeta_\nu^j+o(1)$ for distinct unit complex
+eigenvalues $\zeta_\nu$ of $W/\rho(W)$ with multiplicities $m_\nu$.
+The Ces\`aro mean of its squared modulus tends to
+$\sum_\nu m_\nu^2>0$ by summing geometric series. Along a subsequence
+the normalized modulus is bounded below, and the upper bound is $n$.
+
+By \eqref{eq:period} and \eqref{eq:tr}, we can certify
+$\lambda>q$ for rational $q$ by searching for
+$W,j$ with $\abs{\tr(W^j)}>n\ee^{jqT_W}$. For $\lambda<q$ we search
+for $N,k$ for which $P_k(N)$ plus the error in \eqref{eq:euler}
+is less than $\ee^{qN}$. The exponential series with its factorial
+tail bound gives rational enclosures of arbitrary precision in both
+searches. For example, once consecutive absolute terms are in ratio
+at most $1/2$, twice the first omitted term bounds the tail. Dovetailing
+these searches over $q$ gives an interval of any requested positive
+rational width containing $\lambda$. This proves uniform computability
+and the upper complexity bounds in Theorem~\ref{thm:decision}.
+
+For rational affine parameters we may take $B$ uniform on the cube.
+Run both strict tests also on closed rational boxes intersected with
+the cube, enclosing entries by interval arithmetic. With $N,k$ or
+$W,j$ fixed, finite sums and products converge to their point values
+on shrinking boxes, and the series tails can be bounded uniformly.
+Thus every strict inequality true at a point is certified on some
+relative neighborhood. Enumerate the open interiors of the successful boxes in $\R^p$,
+allowing the closed boxes to extend past the sides of the cube.
+Their intersections with $I^p$ cover the required strict sign set
+and contain no other points. Hence the UES region is effectively
+open. The complement of the zero set is the union of the two
+effectively open strict sign sets, proving necessity in
+Theorem~\ref{thm:regions}.
+
+\subsection{Constant norm and the original switching laws}
+In a nonincreasing norm a single trajectory of constant positive norm
+for the convexified system obstructs UES. A listed law need never
+achieve exact equality. The next lemma gives the listed witness we
+will use.
+
+\begin{lemma}\label{lem:contact}
+Suppose a norm $N$ is nonincreasing for every listed flow. UES fails
+if and only if there is a hull law and a solution with $N(x(t))=1$
+for all $t\ge0$. In that case there is a locally piecewise constant
+listed law and a solution with $N(x(t))\ge3/4$ for all $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+All hull transitions are contractions by Lemma~\ref{lem:closure}.
+If UES fails, the maximum transition norm over hull laws on $[0,j]$
+equals one for every positive integer $j$ by \eqref{eq:inf} and
+compactness. An attaining unit vector has norm one throughout that
+interval. A diagonal subsequence in the compactness argument of
+Lemma~\ref{lem:closure}, also taking limits of the initial vectors,
+gives the stated motion on the half-line.
+
+Conversely such a motion precludes strict contraction at any horizon.
+On each $[j,j+1]$, $j\in\N$, approximate its transition in the
+operator norm of $N$ by listed holds with error at most $2^{-j-3}$.
+Use the same initial vector and concatenate these finite laws.
+Contraction bounds the error at every integer by the sum $1/4$.
+Monotonicity gives the lower bound also between integers.
+\end{proof}
+
+In fact convergence to zero for every listed law and every initial
+state is equivalent to UES without a norm hypothesis. At positive
+exponent, \eqref{eq:period} gives a listed law with a period map
+of spectral radius greater than one. Its powers cannot tend to
+zero on every real basis vector. At zero,
+choose an irreducible diagonal block of exponent zero in
+Proposition~\ref{prop:periodic}. With its bounded transition semigroup
+$\cS$ including $\Id$,
+\begin{equation}\label{eq:extremal}
+ N(x)=\sup_{Z\in\cS}\norm{Zx}_2
+\end{equation}
+is a finite, equivalent, nonincreasing norm. To lift a witness from Lemma~\ref{lem:contact}, use its initial
+value on that block and zeros elsewhere. The later blocks remain
+zero by triangularity, so the projection to the chosen block stays
+away from zero.
+Boundedness of the entire semigroup is a separate matter, as the
+single generator $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$
+shows.
+
+We apply Lemma~\ref{lem:contact} to matrices with a prescribed loss
+of energy. Suppose $u$ ranges over a compact polytope and set
+\begin{equation}\label{eq:damping}
+ G(u)=
+ \begin{pmatrix} K(u)&-C(u)\tp\\ C(u)&D(u)-\Id \end{pmatrix},
+ \qquad K(u)\tp=-K(u),\quad D(u)\tp=-D(u),
+\end{equation}
+with affine dependence on $u$. We list the matrices at the vertices.
+A hull law can always be represented by a measurable $u$ by the
+simplex argument preceding Lemma~\ref{lem:closure}. For a solution
+$(x,y)$ the derivative of the squared norm is $-2\norm{y}_2^2$.
+Consequently a constant-norm solution, called \emph{lossless}, has
+$y=0$ throughout by continuity. Its remaining equations are exactly
+\begin{equation}\label{eq:output}
+ \dot x=K(u)x,\qquad C(u)x=0\quad\text{almost everywhere}.
+\end{equation}
+We also use \eqref{eq:damping} in orthonormal coordinates of a
+specified inner product.
+
+For a periodic hull law of period $T$, exponential decay fails exactly
+when the period map has spectral radius one. Indeed its norm is at
+most one, and spectral radius less than one gives exponential decay
+of powers, with bounded evolution between multiples of $T$. An
+eigenvector for an eigenvalue of modulus one has constant Hermitian
+norm at period endpoints, hence throughout. Its real and imaginary
+parts have nonincreasing norms, so a nonzero one gives a real
+lossless solution. Conversely a nonzero lossless solution on the
+half-line precludes decay for that law.

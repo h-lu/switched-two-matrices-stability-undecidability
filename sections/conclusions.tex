@@ -1,0 +1,169 @@
+\section{Consequences and limits of the decision theorem}\label{sec:end}
+The distinction between strict and non-strict estimates has
+consequences for both certificates and parameter dependence. We first
+consider what a stopping rule for a search could depend on.
+
+\subsection{No computable bound on the search}\label{sec:cert}
+For a list $\cA$ call a real homogeneous polynomial $V$ of positive
+degree a strict certificate if at every $x\ne0$ it satisfies
+\begin{equation}\label{eq:strict}
+ V(x)>0,\qquad \nabla V(x)A_i x<0 \quad(1\le i\le m).
+\end{equation}
+Mason, Boscain and Chitour \cite[Theorems~1--2]{MBC} established
+existence of common polynomial Lyapunov functions for uniformly
+exponentially stable systems and unboundedness of the required
+degree over stable planar pairs. For discrete products, Ahmadi and
+Jungers \cite[Corollary~4]{AJ} state that no total computable function
+of the rational matrices bounds the polynomial Lyapunov degree on
+strictly stable instances. Corollary~\ref{cor:cutoff} gives the
+continuous-time obstruction even on a fixed line, with the binary
+input length as the argument of the proposed bound.
+
+\begin{corollary}\label{cor:cutoff}
+On stable instances of the line of Theorem~\ref{thm:decision},
+as a function of the binary input length there is no computable
+upper bound for either the least positive integer $N$ with $M(N)<1$
+in the indicated quadratic norm or the least degree in
+\eqref{eq:strict}. Nor is there a positive computable lower bound
+for $-\lambda$ on these instances as a function of that length.
+\end{corollary}
+
+\begin{proof}
+A gap bound would decide UES by computation of the exponent,
+since the only other value on the line is zero. For the horizon
+assertion suppose a positive integer bound $B$ were available.
+An edge path of length $B$ gives a lossless segment of length
+$B\pi$ by \eqref{eq:real} and the construction of Section~\ref{sec:pairs}.
+All linear outputs hold also on this finite interval, including after
+Section~\ref{sec:lie}. Thus $M(B)=1$ by Lemma~\ref{lem:closure}
+and monotonicity. The existence of a path of length $B$ at a
+rational parameter is decidable by the finite union of rational
+polyhedra in Proposition~\ref{prop:graph}. One can enumerate the
+branch sequences and eliminate variables in linear inequalities
+by comparing each lower bound with each upper bound. The extra
+rotation and witnesses preserve existence of finite paths. Every
+unstable instance in the sense of failure of UES has paths of
+every length. The bound would therefore decide UES without testing
+a transcendental equality at a given time.
+
+For the degree assertion we give both the existence and the fixed
+degree decision argument. By homogeneity and compactness of the
+sphere, \eqref{eq:strict} gives $\dot V\le-cV$ for some common
+$c>0$ along every listed law and bounds $V$ above and below by
+positive multiples of a power of the norm. Hence UES follows.
+Conversely let $N_*$ be a norm contracting at some rate $a>0$
+as in Lemma~\ref{lem:positive}, and $K$ its dual unit ball, written
+in column coordinates. Then
+$\ee^{t A_i\tp}K\subset \ee^{-at}K$. In state dimension $n$ take
+\[
+ V(x)=\int_K (z\tp x)^{2l}\,dz .
+\]
+This homogeneous polynomial is positive off zero since $K$ has
+interior. Changing variables gives
+\[
+ V(\ee^{t A_i}x)
+ =\ee^{-t\tr A_i}\int_{\ee^{t A_i\tp}K}(z\tp x)^{2l}\,dz
+ \le\ee^{-t(\tr A_i+(2l+n)a)}V(x).
+\]
+For large enough $l$ all exponents in parentheses are positive.
+The right derivative at zero proves \eqref{eq:strict}.
+
+At any fixed degree, existence of the coefficients in
+\eqref{eq:strict} is a quantified polynomial condition over the
+reals. We recall a short decision argument to make explicit the
+termination used here. To eliminate one existential variable $y$,
+it suffices to determine the sign patterns of a finite list of
+polynomials in $y$ with coefficients depending on the other variables.
+Branch on degrees, discarding identically zero polynomials with
+their signs recorded. For the product $P$ of the remaining
+polynomials it suffices to test at real roots of $P$, at real roots
+of $P'$ if nonconstant, and at both infinities using eventual signs.
+Each bounded interval between consecutive distinct roots of $P$
+contains a root of $P'$ by Rolle's theorem. Constant products need
+only the eventual signs.
+
+For clarity, at the roots of either nonconstant polynomial take
+its monic square-free part $g$ by Euclidean division. For a product
+$Q$ of the tested polynomials with exponents in $\{0,1,2\}$, the
+signature of the form
+\[
+ (u,v)\longmapsto\tr(\text{multiplication by }Quv
+                                  \text{ on }\R[y]/(g))
+\]
+equals $\sum_{g(r)=0,\ r\in\R}\op{sign}Q(r)$, the square-free
+case of Hermite's formula \cite[Theorem~5.1.3]{LPR}. Indeed the
+algebra splits by interpolation into real fields and one complex
+field per conjugate pair. Each real summand contributes its sign.
+On a complex summand the real form $2\Re(Q(r)uv)$ is zero or has
+one eigenvalue of each sign. These signatures determine the counts
+of all sign patterns, since $1,x,x^2$ span functions on
+$\{-1,0,1\}$ and products span functions on its finite powers.
+Euclidean divisions and diagonalization of a real symmetric form
+use only arithmetic and tests of signs, with finitely many branches
+on vanishing pivots. If only off-diagonal entries are nonzero,
+a sum of two basis vectors gives a nonzero diagonal pivot. Clearing
+denominators on each branch gives polynomial sign tests in the
+remaining variables. Iteration and negation decide the sentence.
+
+A computable bound on the required degree would therefore give a
+finite decision procedure by trying every degree up to the bound.
+This contradicts Theorem~\ref{thm:decision}.
+\end{proof}
+
+\subsection{What the parameter can conceal}
+Even one real parameter can separate numerical approximation from
+deciding where stability ends. Let $H\subset\N$ be a c.e.\
+undecidable set and put
+\[
+ \alpha=\tfrac14+\sum_{e\in H}4^{-e-2}.
+\]
+The partial sums from an enumeration without repetitions increase
+to $\alpha$, so $[\alpha,1]$ is effectively closed. The total tail
+after position $e$ is at most one third of the term at $e$.
+A computable $\alpha$ would thus decide the successive membership
+bits by subtraction and approximation. Applying
+Theorem~\ref{thm:regions} gives a rational affine line stable
+exactly for $s<\alpha$, with noncomputable threshold $\alpha$.
+
+On another rational affine line, UES holds at every computable
+parameter, while the zero set has measure at least $7/8$. List all
+programs for rational approximations and run program $i$ on a
+request for precision $2^{-i-6}$. If it returns a rational, delete
+the open interval of radius $2^{-i-5}$ around that number. The
+total deleted length is at most $1/8$. Every computable point
+has a program giving the prescribed accuracy, and hence is deleted.
+The remainder in $I$ is effectively closed. Apply
+Theorem~\ref{thm:regions} to it. Even on just the rational parameters
+there can be no uniform exponential estimate. For each fixed time
+and law such an estimate would pass to all real parameters by
+continuity of the integral equation.
+
+\subsection{Scope of the constructions}
+The rank-one change of the strictly Metzler pair can have mixed
+signs in many entries. When a single entry of a Metzler generator
+increases and everything else is fixed, transitions increase
+entrywise for each listed law. Indeed after a common scalar shift
+the ordered integral series has nonnegative factors ordered
+entrywise. Thus the UES region is downward closed in that entry.
+Arbitrary regions require the distinction between rank and the
+number of varying entries.
+
+The absence of any dwell constraint in \eqref{eq:model} is also
+essential for the examples. For either signed pair, at a fixed
+parameter and any $\delta>0$, the maximum of the two constant
+flow norms at time $\delta$ in the given metric is some $q<1$.
+A complete hold of length $t\ge\delta$ contributes at most
+$q^{\lfloor t/\delta\rfloor}\le q^{t/(2\delta)}$. The unfinished
+hold costs at most a fixed prefactor, by separating off an interval
+of length less than $\delta$. Thus imposing minimum dwell time
+$\delta$ gives uniform decay even at the zero instances of the
+unrestricted problem.
+
+The proof gives fixed finite orders by effective constructions.
+The polynomial degree search and the full tensor power can be very
+large. The least possible order for the decision obstruction is
+left open. Computability of the exponent and decidability of its
+sign under a nonzero promise hold independently of those orders.
+
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.

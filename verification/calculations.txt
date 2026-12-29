@@ -1,0 +1,25 @@
+Running relation.py
+Comparison traces: 57 completed, 6 blocked, 42801 transitions and all their reversals, all nine rules.
+50 slabs, closed guard endpoints, 4 binary corners and 128 rotations passed.
+Running realizations.py
+Finite list: order 26, 18 control coordinates, symbolic affine and energy identities.
+Both constant-data orbits at 0 and 3/5 satisfy the whole circle identity.
+Polytope lift 3 to 4: exact P G = H P on the affine hull, minimum off-diagonals [7/64, 13/128], dense derivative of rank one.
+Running pulses.py
+k=1, d=14, H=15, m=314, 1256 frequency bounds and two Laurent ratios checked
+1 link(s), auxiliary order 32, two-vertex intertwining, metric and parameter mutation checks passed
+k=2, d=24, H=25, m=557, 2228 frequency bounds and two Laurent ratios checked
+2 link(s), auxiliary order 79, two-vertex intertwining, metric and parameter mutation checks passed
+Running jets.py
+k=1, leading frequencies [16, 15, 1256], both contacts, 3 real/complex charts, 4 data corners at (3/5,4/5) passed
+k=2, leading frequencies [27, 26, 25, 24, 2228], both contacts, 3 real/complex charts, 16 data corners at (3/5,4/5) passed
+Running tensors.py
+D=2, symmetric dimension 21. Kernel dimensions 2, 1 after involution, 4 for doubled points, 0 after quarter-turn pullback.
+D=3, symmetric dimension 56. Kernel dimensions 2, 1 after involution, 4 for doubled points, 0 after quarter-turn pullback.
+D=4, symmetric dimension 126. Kernel dimensions 2, 1 after involution, 4 for doubled points, 0 after quarter-turn pullback.
+Running lie.py
+euclidean, order 9, 81 independent words, maximum length 11, determinant 238999 mod 1000003.
+linked1, order 16, 256 independent words, maximum length 18, determinant 297978 mod 1000003.
+linked2, order 24, 576 independent words, maximum length 18, determinant 108759 mod 1000003.
+Regenerated Lie certificate matches. SHA256 11ef9a78e5f43049eba7251eebbb40fff76d7f83ee2020236a575a318f0459ff
+All six finite example checks passed.

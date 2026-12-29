@@ -1,0 +1,100 @@
+% Both figures are drawn directly in TeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+% The reproducible build uses pdfLaTeX. Add ToUnicode for large math glyphs.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={Undecidability of uniform exponential stability under continuous-time switching between two matrices},
+  pdfauthor={Haibo Lu},
+  pdfsubject={Arbitrary switching, effective closed sets and dissipative linear systems},
+  pdfkeywords={maximal Lyapunov exponent, undecidability, switched systems, Metzler matrices}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\step}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\parthead}[1]{\par\noindent\textbf{(#1)}\enspace}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\ad}{ad}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\One}{\mathbf{1}}
+\begin{document}
+\title[Uniform exponential stability under switching]{Undecidability of uniform exponential stability under continuous-time switching between two matrices}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{29 December 2026}
+\begin{abstract}
+We prove that uniform exponential stability of a continuous-time linear
+system is undecidable under arbitrary measurable switching between
+two rational matrices of fixed order. Only one off-diagonal entry need
+vary. The maximal Lyapunov
+exponent is computable, and strict negativity is complete for the
+computably enumerable sets. For rational affine families of finite lists on a parameter cube,
+the sets where the exponent vanishes are exactly the effectively
+closed sets.
+We realize each such set by pairs with nonpositive exponent and
+exponential decay under every periodic law in the convex hull.
+For one pair we exhibit a common nonincreasing quadratic norm at each
+parameter. A second pair is strictly Metzler with parameter changes
+of rank at most one. For finite lists sharing one nonincreasing norm
+throughout the cube, such changes give exactly unions of faces as zero
+sets. Skew changes of rank at most two suffice for all effectively
+closed sets.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/growth}
+\input{sections/rank}
+\input{sections/relation}
+\input{sections/finite}
+\input{sections/pulses}
+\input{sections/motions}
+\input{sections/tensors}
+\input{sections/pairs}
+\input{sections/lie}
+\input{sections/metzler}
+\input{sections/conclusions}
+\input{sections/references}
+\end{document}
