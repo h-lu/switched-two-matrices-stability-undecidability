@@ -2,6 +2,8 @@
 
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the preprint (35 pages)](Switching.pdf) · [LaTeX manuscript](main.tex) · [Source and reproduction archive](artifacts/Switching-source.zip) · [License](LICENSE.md)
+**Public archives:** [Hexagon 2612.11744v1](https://hexagonmath.org/2612.11744v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772903)
+
 
 ## Problem and significance
 
