@@ -1,0 +1,8 @@
+The original Lean code is copyright 2026 Haibo Lu and licensed Apache-2.0.
+The paper and explanatory documentation retain CC BY 4.0.
+Third-party source portions retain their original terms.
+The four-exponentials sources by Adam Henriksson retain CC BY 4.0;
+OpenAI Lean and Evan Sinclair Smith's ports retain Apache-2.0.
+See third-party/four-exponentials/NOTICE.md and licenses/ for attribution,
+original licenses, and provenance. The in-source Registered/License.lean
+contains the original attribution and a description of local adaptations.

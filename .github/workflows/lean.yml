@@ -1,0 +1,36 @@
+name: Lean official mechanical verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'LICENSE', 'LICENSE-SCOPE.md', 'PAPER-LICENSE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - config: formalization/comparators/a.json
+            metadata: formalization/metadata/a/formalization.yaml
+            request: tw0a20261231
+          - config: formalization/comparators/b-cutoff.json
+            metadata: formalization/metadata/b-cutoff/formalization.yaml
+            request: tw0b20261231
+          - config: formalization/comparators/c.json
+            metadata: formalization/metadata/c/formalization.yaml
+            request: tw0c20261231
+          - config: formalization/comparators/minimality.json
+            metadata: formalization/metadata/minimality/formalization.yaml
+            request: tw0m20261231
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I have approval from a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

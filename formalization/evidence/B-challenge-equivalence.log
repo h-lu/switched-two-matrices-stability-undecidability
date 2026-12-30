@@ -1,0 +1,18 @@
+B target exact alpha ConstantVal=true, Expr.equal=false
+SIDE SwitchingUES.Line.pair._proof_1 => SwitchingUES.Supplement.Pair.eval._proof_1 exact type/value/levels and full solution ConstantInfo
+SIDE SwitchingUES.Line.pair._proof_2 => SwitchingUES.Supplement.InRecord._proof_1 exact type/value/levels and full solution ConstantInfo
+SIDE SwitchingUES.Line.pair._proof_2 => SwitchingUES.UniformComputation._proof_1 exact type/value/levels and full solution ConstantInfo
+SIDE SwitchingUES.Line.dynamics._proof_1 => SwitchingUES.Supplement.LineOfA._proof_1 exact type/value/levels and full solution ConstantInfo
+DEF SwitchingUES.Supplement.PositivePair only identical proof references [(SwitchingUES.Line.pair._proof_1, SwitchingUES.Supplement.Pair.eval._proof_1)]
+DEF SwitchingUES.Supplement.Pair.eval only identical proof references [(SwitchingUES.Line.pair._proof_1, SwitchingUES.Supplement.Pair.eval._proof_1)]
+DEF SwitchingUES.Supplement.FixedProjection only identical proof references [(SwitchingUES.Line.pair._proof_1, SwitchingUES.Supplement.Pair.eval._proof_1), (SwitchingUES.Line.pair._proof_2, SwitchingUES.Supplement.InRecord._proof_1)]
+DEF SwitchingUES.Supplement.NoGapBound only identical proof references [(SwitchingUES.Line.dynamics._proof_1, SwitchingUES.Supplement.LineOfA._proof_1)]
+DEF SwitchingUES.Line.pair only identical proof references [(SwitchingUES.Line.pair._proof_2, SwitchingUES.UniformComputation._proof_1)]
+DEF SwitchingUES.Supplement.StableInput only identical proof references [(SwitchingUES.Line.dynamics._proof_1, SwitchingUES.Supplement.LineOfA._proof_1)]
+DEF SwitchingUES.Supplement.ComputableSequence only identical proof references [(SwitchingUES.Line.pair._proof_2, SwitchingUES.Supplement.InRecord._proof_1)]
+DEF SwitchingUES.Supplement.degrees only identical proof references [(SwitchingUES.Line.dynamics._proof_1, SwitchingUES.Supplement.LineOfA._proof_1)]
+DEF SwitchingUES.Supplement.unitImages only identical proof references [(SwitchingUES.Line.dynamics._proof_1, SwitchingUES.Supplement.LineOfA._proof_1)]
+DEF SwitchingUES.Supplement.LineOfA only identical proof references [(SwitchingUES.Line.dynamics._proof_1, SwitchingUES.Supplement.LineOfA._proof_1)]
+DEF SwitchingUES.Supplement.Varies only identical proof references [(SwitchingUES.Line.pair._proof_1, SwitchingUES.Supplement.Pair.eval._proof_1)]
+DEF SwitchingUES.Supplement.InRecord only identical proof references [(SwitchingUES.Line.pair._proof_2, SwitchingUES.Supplement.InRecord._proof_1)]
+ORIGINAL TYPE GRAPH 32424; NEW 32427; changed definitions=12; old absent auxiliaries=1; extra auxiliaries=4; nonauxiliary unexplained=0

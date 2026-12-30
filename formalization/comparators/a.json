@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SwitchingUES.Challenge",
+  "solution_module": "SwitchingUES.Solution",
+  "theorem_names": [
+    "SwitchingUES.theoremA"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,7 +1,7 @@
 # Undecidability of uniform exponential stability under continuous-time switching between two matrices
 
 **Haibo Lu · Shanghai Institute of Technology**  
-[Read the preprint (35 pages)](Switching.pdf) · [LaTeX manuscript](main.tex) · [Source and reproduction archive](artifacts/Switching-source.zip) · [License](LICENSE.md)
+[Read the preprint (35 pages)](Switching.pdf) · [LaTeX manuscript](main.tex) · [Source and reproduction archive](artifacts/Switching-source.zip) · [License](PAPER-LICENSE.md)
 **Public archives:** [Hexagon 2612.11744v1](https://hexagonmath.org/2612.11744v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772903)
 
 
@@ -40,7 +40,15 @@ The proof uses computability reductions, finite-time transition estimates, algeb
 
 The introduction and bibliography compare with continuous-time and discrete-time switching undecidability, including Blondel–Tsitsiklis, Morris, and Shevchenko–Liu–Liu ([arXiv:2612.44214](https://arxiv.org/abs/2612.44214)). The result here distinguishes negative and zero growth on one fixed pair line. The least possible matrix order is not determined; the universal pair is specified by terminating mathematical constructions and its full matrix arrays are not explicitly instantiated. Periodic decay constants may depend on the law. No claim is made for all additional switching constraints or for a generic rank-one difference of the switching generators.
 
-This is a research preprint. The mathematical conclusions rest on the proofs in the manuscript, not on the finite examples, and are not yet Lean-formalized or independently certified by an external journal.
+This is a research preprint. The mathematical conclusions rest on the proofs in the manuscript, not on the finite examples, and have not been independently certified by an external journal. The four reviewed principal Lean proof declarations are now available below.
+
+## Lean formalization
+
+[![Lean official mechanical verification](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/workflows/lean.yml)
+
+The [Lean 4 project](formalization/README.md) includes Theorem A, Theorem B together with Corollary 12.1, Theorem C, and the one-mode decidability/minimality result. The original manuscript and all original mathematical target proof texts are unchanged. All four exact reviewed targets have local Lean proof and local independent module-replay evidence. The unmodified local Lake comparator accepted each exact selected-target check. Official full verification is tracked by the dynamic CI badge; the local evidence is not an official verdict or Palomar registration.
+
+The B-specific comparator Challenge explicitly selects four identical generated auxiliary proofs and leaves its mathematical statement and definitions intact; the original reviewed Challenge also remains in the source tree. See the [verification and scope note](formalization/README.md).
 
 ## Reproduce the materials
 
@@ -57,4 +65,4 @@ The build runs three pdfLaTeX passes without shell escape and compares the gener
 
 ## Citation
 
-Haibo Lu, *Undecidability of uniform exponential stability under continuous-time switching between two matrices*, preprint, December 2026. Shanghai Institute of Technology. See the [license](LICENSE.md) and [AI-use statement in the paper](Switching.pdf).
+Haibo Lu, *Undecidability of uniform exponential stability under continuous-time switching between two matrices*, preprint, December 2026. Shanghai Institute of Technology. See the [license](PAPER-LICENSE.md) and [AI-use statement in the paper](Switching.pdf).

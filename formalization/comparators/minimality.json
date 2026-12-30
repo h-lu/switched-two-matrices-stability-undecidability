@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SwitchingSupplement.Challenge",
+  "solution_module": "SwitchingSupplement.Solution",
+  "theorem_names": [
+    "SwitchingUES.Supplement.twoModesMinimal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

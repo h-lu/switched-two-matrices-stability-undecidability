@@ -1,0 +1,14 @@
+Open-loop switching. Original Lean formalization of Haibo Lu, The exact
+complexity of stabilizing continuous-time linear systems by open-loop
+switching, 24 December 2026. AI-assisted mathematical formalization and
+local verification. See ../PAPER-LICENSE.md for the unchanged paper and
+original repository materials.
+
+The original Lean code is released under Apache-2.0. The 46 Hilbert10
+modules retain the copyright and Apache-2.0 notices of Cameron Freer and
+other contributors. They are adapted from the pinned public
+polynomial-global-controllability repository:
+https://github.com/h-lu/polynomial-global-controllability/tree/28eea9b3d16de729affffac7ca5adb4ee4b70c1c/Vendor/Hilbert10
+Upstream: https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf
+Their original license is included in OpenSwitch/Vendor/Hilbert10/LICENSE.
+No upstream copyright or licensing terms are changed.

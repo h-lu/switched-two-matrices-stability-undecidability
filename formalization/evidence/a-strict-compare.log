@@ -1,0 +1,5 @@
+TARGET SwitchingUES.theoremA cv=true type_exact=true
+CLOSURE 31649 67021
+Lake.Check.compareAt OK
+TYPE_GRAPH 31643 mismatches=0
+Lake.Check.checkAxioms OK

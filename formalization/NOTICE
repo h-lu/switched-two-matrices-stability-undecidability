@@ -1,0 +1,4 @@
+Undecidability of uniform exponential stability under continuous-time switching between two matrices — Lean formalization
+Copyright 2026 Haibo Lu.
+
+Original Lean code is Apache-2.0. Adaptations of earlier Apache-2.0 Lean work retain their upstream notices in third-party-licenses/ and their source change notices. Mathlib and external dependencies retain their own licensing. The corresponding manuscript remains under CC BY 4.0.

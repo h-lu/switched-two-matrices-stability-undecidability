@@ -1,0 +1,5 @@
+TARGET SwitchingUES.Supplement.theoremB_and_cutoff cv=true type_exact=false
+CLOSURE 32433 70117
+Lake.Check.compareAt OK
+TYPE_GRAPH 32427 mismatches=0
+Lake.Check.checkAxioms OK

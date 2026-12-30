@@ -1,0 +1,5 @@
+TARGET SwitchingUES.Supplement.twoModesMinimal cv=true type_exact=false
+CLOSURE 32025 67361
+Lake.Check.compareAt OK
+TYPE_GRAPH 32019 mismatches=0
+Lake.Check.checkAxioms OK

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SwitchingSupplement.BChallenge",
+  "solution_module": "SwitchingSupplement.Solution",
+  "theorem_names": [
+    "SwitchingUES.Supplement.theoremB_and_cutoff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,47 @@
+version: v0.4
+project:
+  name: Two-matrix continuous-time switching undecidability — c
+  description: Exact reviewed mathematical statement and proof of Theorem C (pp. 2–3).
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  msc2020:
+  - 93D09
+  - 93C30
+sources:
+- title: Undecidability of uniform exponential stability under continuous-time switching
+    between two matrices
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/switched-two-matrices-stability-undecidability/blob/32088ce78428dc921691752a2d46c6ec5e37657c/Switching.pdf
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization, semantic review and local proof kernel checking.
+review:
+  status: Local proof verification completed
+  notes: The exact reviewed theorem types and standard axiom dependencies passed local
+    checks. The Lean and Lean4Lean local module replays were over their recorded pinned
+    external base. The unmodified Lake comparison functions also passed local exact
+    selected-target checks; official verification is tracked separately.
+alignment:
+  statements:
+  - source: Theorem C (pp. 2–3)
+    lean: SwitchingUES.Supplement.theoremC
+    module: SwitchingSupplement.Solution
+    status: proved
+fidelity:
+  divergences: The frozen reviewed Challenge and original local proof modules are
+    preserved unchanged in this repository. No change to the mathematical model or
+    quantifiers.

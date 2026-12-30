@@ -1,0 +1,52 @@
+{
+  "source_paper_commit": "32088ce78428dc921691752a2d46c6ec5e37657c",
+  "source_paper_sha256": "7d921754c5758980bbf1dbc2cf06cb98e521d97b700caa80b40f5f487b358ff7",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "local_proof_A": {
+    "modules": 172,
+    "logical_declarations_replayed": 3894,
+    "lean_kernel": "PASS",
+    "lean4lean": "PASS",
+    "solution_source_manifest_sha256": "afc33e12dac9b3034fba098796484c1cff70bb75d7e7fc2b91d0b6e0aa5c8e63",
+    "lean_log_sha256": "a3b2a5e6e13f5faedf3ca0275908a6469174183b6209be361279796b9327f427",
+    "lean4lean_log_sha256": "b70d3ab67443de78dd2504da94769007d930827984cd618844093ebc514c3b60"
+  },
+  "local_proof_supplement": {
+    "modules": 169,
+    "logical_declarations_replayed": 3470,
+    "lean_kernel": "PASS",
+    "lean4lean": "PASS",
+    "solution_source_manifest_sha256": "33aa10b658c2cf9616bfa3724fe9a3e2312658d6c31bbfcb1063d7e456bdc398",
+    "lean_log_sha256": "28543942353e8c8074f97a4be06c7c55db5982166266d1a54b1178422976da8c",
+    "lean4lean_log_sha256": "e297974c4487de3c032218d6553b50d53a5a0f47f5191162a0995a5d0ba71958"
+  },
+  "local_checks_scope": "Both replays cover project logical declarations over pinned prebuilt external base; no full external-closure or official verdict is claimed.",
+  "local_strict_comparisons": {
+    "a": {
+      "result": "PASS",
+      "log_sha256": "28a42f4a9aaa8cd5ba830bddb9fd05b9314ba772f3c8a8c5371ca48db292f6cf",
+      "target": "SwitchingUES.theoremA"
+    },
+    "b-cutoff": {
+      "result": "PASS",
+      "log_sha256": "511e79d101e1fb7300efe2b357a2e3cca1c37134d6770b174f421f72a24744d8",
+      "target": "SwitchingUES.Supplement.theoremB_and_cutoff"
+    },
+    "c": {
+      "result": "PASS",
+      "log_sha256": "13e675b75e098a2c8d647b968a777fc11018e6c61e4120e06b2cf5a256a58bd6",
+      "target": "SwitchingUES.Supplement.theoremC"
+    },
+    "minimality": {
+      "result": "PASS",
+      "log_sha256": "0ae2e87dd6f8cc499bd6100537173434f18c2791078f30fdfefb354225856794",
+      "target": "SwitchingUES.Supplement.twoModesMinimal"
+    }
+  },
+  "B_challenge_packaging": {
+    "frozen_challenge_sha256": "7116ff606e209204115e3fdde15826fc849c087436ff24020c080940fb0ff0a4",
+    "selected_challenge_sha256": "f6c10a9e7b23af3a07f698f01d3e987ac4f070e93d5a54aa64eec8a7e4bdfb76",
+    "equivalence_log_sha256": "13439d987d2edc91843351b933d5cf38ffbf2794899e6ea6c255ea6a23303d1e",
+    "changes": "Four exact same-type/same-value proof helpers, local instance selection only, 12 definition constants differ only by those same proof references; no unexplained type-dependency mismatch. Exact target alpha-equal."
+  }
+}

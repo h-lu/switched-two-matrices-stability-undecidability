@@ -1,0 +1,13 @@
+Singular limits of maximal Lyapunov exponents under arbitrary impulsive switching
+Lean development accompanying the paper by Haibo Lu, 2026
+
+This distribution includes work from Haibo Lu's formalization of structurally
+aligned switched differential-algebraic equations, PALOMAR-2026-12-24-000283 v1.
+https://github.com/h-lu/structurally-aligned-switched-dae-lean/tree/61b6e661764bf97cf977b8785dfcfecac1ee7b5f
+The five .lean files in DAE and DAE/LICENSE are unchanged (Apache-2.0).
+The development adapts rate, spectral, quotient and matrix-product arguments,
+including the invariant-flag and trace arguments in Impulsive/BergerWang.lean.
+The Lake package configuration and dependency lock were adapted for this
+project. The previous registration does not cover any of the present targets.
+The external dependencies keep their own licenses. Their sources and build
+artifacts are not distributed here.
