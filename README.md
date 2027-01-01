@@ -1,5 +1,9 @@
 # Undecidability of uniform exponential stability under continuous-time switching between two matrices
 
+[![Lean official mechanical verification](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/runs/52862728460)
+
+**Formalization scope:** Theorems A, B (including Corollary 12.1), C, and the one-mode decidability/minimality result: all four official groups passed. [official run](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/runs/52862728460).
+
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the preprint (35 pages)](Switching.pdf) · [LaTeX manuscript](main.tex) · [Source and reproduction archive](artifacts/Switching-source.zip) · [License](PAPER-LICENSE.md)
 **Public archives:** [Hexagon 2612.11744v1](https://hexagonmath.org/2612.11744v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772903)
@@ -44,7 +48,7 @@ This is a research preprint. The mathematical conclusions rest on the proofs in 
 
 ## Lean formalization
 
-[![Lean official mechanical verification](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/switched-two-matrices-stability-undecidability/actions/workflows/lean.yml)
+
 
 The [Lean 4 project](formalization/README.md) includes Theorem A, Theorem B together with Corollary 12.1, Theorem C, and the one-mode decidability/minimality result. The original manuscript and all original mathematical target proof texts are unchanged. All four exact reviewed targets have local Lean proof and local independent module-replay evidence. The unmodified local Lake comparator accepted each exact selected-target check. Official full verification is tracked by the dynamic CI badge; the local evidence is not an official verdict or Palomar registration.
 
